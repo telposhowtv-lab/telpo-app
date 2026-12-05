@@ -41,12 +41,14 @@ function cell($s) { return preg_match('/^[=+\-@\t\r]/', $s) ? "'" . $s : $s; }
 $error = '';
 $done = false;
 $mailed = false;
-$name = $email = $notes = '';
+$name = $email = $notes = $wa = '';
 $picked = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name  = preg_replace('/[\r\n]+/', ' ', field('name', 80));
     $email = field('email', 120);
+    // واتساب: نحتفظ بالأرقام و + بس، عشان الرابط wa.me يشتغل
+    $wa    = preg_replace('/[^\d+]/', '', field('whatsapp', 30));
     $notes = field('notes', 500);
     $raw = $_POST['slots'] ?? [];
     $picked = is_array($raw) ? array_values(array_intersect(array_keys($slots), array_filter($raw, 'is_string'))) : [];
@@ -57,6 +59,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Borang belum diaktifkan. | الاستمارة لسه متفعّلتش.';
     } elseif ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Sila isi nama dan e-mel yang betul. | من فضلك اكتب الاسم وإيميل صحيح.';
+    } elseif (!preg_match('/^\+?\d{8,15}$/', $wa)) {
+        $error = 'Sila isi nombor WhatsApp yang betul, dengan kod negara. | من فضلك اكتب رقم واتساب صحيح بكود الدولة.';
     } elseif (!$picked) {
         $error = 'Sila pilih sekurang-kurangnya satu masa. | اختار موعد واحد على الأقل.';
     } else {
@@ -69,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $fp = @fopen($file, 'a');
         if ($fp && flock($fp, LOCK_EX)) {
             if ($new) fwrite($fp, "<?php exit; ?>\n");
-            fputcsv($fp, [date('Y-m-d H:i'), cell($name), cell($email), implode(' ', $picked), cell($notes)], ',', '"', '');
+            fputcsv($fp, [date('Y-m-d H:i'), cell($name), cell($email), cell($wa), implode(' ', $picked), cell($notes)], ',', '"', '');
             flock($fp, LOCK_UN);
             fclose($fp);
             $saved = true;
@@ -78,15 +82,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $teamOk = send_mail(TEAM_EMAIL, 'رد جديد على مواعيد التصوير',
-            "الاسم: $name\nالإيميل: $email\n\nالمواعيد:\n$list\nملاحظات:\n$notes\n", $email);
+            "الاسم: $name\nالإيميل: $email\nواتساب: $wa\nhttps://wa.me/" . ltrim($wa, '+') . "\n\nالمواعيد:\n$list\nملاحظات:\n$notes\n", $email);
 
         if (!$saved && !$teamOk) {
             $error = 'Maaf, ada masalah. Cuba lagi. | حصلت مشكلة، حاول تاني.';
         } else {
             // رسالة التأكيد من غير أي نص حر، عشان محدش يستغلها في إرسال سبام
             $mailed = send_mail($email, 'Pengesahan masa rakaman | تأكيد مواعيد التصوير',
-                "Assalamualaikum,\nTerima kasih. Kami telah menerima pilihan masa anda (waktu Malaysia). Kami akan menghubungi anda untuk pengesahan akhir.\n\n"
-                . "السلام عليكم،\nشكرًا لك. وصلتنا المواعيد المناسبة لك (بتوقيت ماليزيا)، وهنتواصل معاك لتأكيد الموعد النهائي.\n\n$list\nTelposhow");
+                "Assalamualaikum,\nTerima kasih. Kami telah menerima pilihan masa anda (waktu Malaysia). Kami akan menghubungi anda melalui WhatsApp.\n\n"
+                . "السلام عليكم،\nشكرًا لك. وصلتنا المواعيد المناسبة لك (بتوقيت ماليزيا)، وسنقوم بالتواصل معك عبر الواتساب.\n\n$list\nTelposhow");
             $done = true;
         }
     }
@@ -99,31 +103,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta name="robots" content="noindex">
 <title>Masa Rakaman Podcast | مواعيد التصوير</title>
 <style>
-  body{margin:0;background:#fff;color:#22313d;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.7}
+  /* Logo colours: blue #789EEE, green #90B100. Text and the button use deeper
+     shades of the same two hues so they stay readable on white. */
+  :root{--blue:#789EEE;--blue-ink:#3E6FD9;--blue-soft:#EEF3FD;--green:#90B100;--green-ink:#5E7A00;--green-soft:#F3F8E4;--ink:#3A3A3A}
+  body{margin:0;background:#fff;color:var(--ink);font-family:system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.7}
   main{max-width:560px;margin:0 auto;padding:40px 20px 64px}
-  h1{color:#16527a;font-size:28px;line-height:1.4;margin:0}
-  h1 span{display:block;color:#11755a;font-size:23px}
+  .logo{display:block;width:auto;height:120px;margin:0 auto 24px}
+  h1{color:var(--blue-ink);font-size:28px;line-height:1.4;margin:0}
+  h1 span{display:block;color:var(--green-ink);font-size:23px}
   .ar{display:block;direction:rtl;text-align:right}
-  label.t{display:block;margin:24px 0 6px;font-weight:700;color:#16527a}
-  input[type=text],input[type=email],textarea{width:100%;box-sizing:border-box;padding:12px;font:inherit;border:1px solid #9fb6c0;border-radius:10px}
+  label.t{display:block;margin:24px 0 6px;font-weight:700;color:var(--blue-ink)}
+  input[type=text],input[type=email],textarea{width:100%;box-sizing:border-box;padding:12px;font:inherit;border:1px solid #C5D5F7;border-radius:10px}
+  input[type=text]:focus,input[type=email]:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
   fieldset{border:0;padding:0;margin:24px 0 0}
-  legend{font-weight:700;color:#16527a;padding:0}
-  .slot{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-top:10px;border-radius:12px;background:#eef8f4;cursor:pointer}
-  .slot input{width:20px;height:20px;margin-top:4px;accent-color:#11755a;flex:none}
-  button{margin-top:28px;width:100%;padding:14px;border:0;border-radius:12px;background:#16527a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-  .box{margin-top:24px;padding:18px;border-radius:12px;background:#eff6fa}
+  legend{font-weight:700;color:var(--blue-ink);padding:0}
+  .slot{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-top:10px;border-radius:12px;background:var(--green-soft);border:1px solid transparent;cursor:pointer}
+  .slot:has(input:checked){border-color:var(--green)}
+  .slot input{width:20px;height:20px;margin-top:4px;accent-color:var(--green);flex:none}
+  button{margin-top:28px;width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(45deg,var(--blue-ink),#5585E6);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .box{margin-top:24px;padding:18px;border-radius:12px;background:var(--blue-soft)}
   .err{background:#fdeeee;color:#8a1f1f}
   .hp{position:absolute;left:-9999px}
 </style>
 </head>
 <body>
 <main>
+  <img class="logo" src="logo.png" width="360" height="454" alt="Telposhow تلبو شو">
   <h1>Masa Rakaman Podcast<span class="ar" lang="ar">مواعيد تصوير البودكاست</span></h1>
 
 <?php if ($done): ?>
   <div class="box" role="status">
-    <p>Terima kasih. Jawapan anda telah diterima.<?= $mailed ? ' Sila semak e-mel anda (termasuk spam).' : '' ?></p>
-    <p class="ar" lang="ar">شكرًا، وصلنا ردك.<?= $mailed ? ' راجع إيميلك (وملف السبام).' : '' ?></p>
+    <p>Terima kasih. Kami akan menghubungi anda melalui WhatsApp.</p>
+    <p class="ar" lang="ar">شكرًا لك، وسنقوم بالتواصل معك عبر الواتساب.</p>
   </div>
 <?php else: ?>
   <p>Sabtu 12 dan Ahad 13 Disember 2026, 7:00 - 10:00 malam (waktu Malaysia).
@@ -137,6 +148,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <label class="t" for="email">E-mel | الإيميل</label>
     <input type="email" id="email" name="email" maxlength="120" required value="<?= h($email) ?>">
+
+    <label class="t" for="whatsapp">No. WhatsApp | رقم الواتساب</label>
+    <input type="tel" id="whatsapp" name="whatsapp" maxlength="30" required inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+60 12 345 6789" pattern="[+0-9 \(\)\-]{8,30}" value="<?= h($wa) ?>">
 
     <?php
       // Step 1 picks the day(s); step 2 shows that day's times. The day boxes have no
