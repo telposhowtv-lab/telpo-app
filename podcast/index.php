@@ -113,8 +113,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   h1 span{display:block;color:var(--green-ink);font-size:23px}
   .ar{display:block;direction:rtl;text-align:right}
   label.t{display:block;margin:24px 0 6px;font-weight:700;color:var(--blue-ink)}
-  input[type=text],input[type=email],textarea{width:100%;box-sizing:border-box;padding:12px;font:inherit;border:1px solid #C5D5F7;border-radius:10px}
-  input[type=text]:focus,input[type=email]:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  input[type=text],input[type=email],input[type=tel],textarea{width:100%;box-sizing:border-box;padding:12px;font:inherit;border:1px solid #C5D5F7;border-radius:10px}
+  input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
   fieldset{border:0;padding:0;margin:24px 0 0}
   legend{font-weight:700;color:var(--blue-ink);padding:0}
   .slot{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-top:10px;border-radius:12px;background:var(--green-soft);border:1px solid transparent;cursor:pointer}
