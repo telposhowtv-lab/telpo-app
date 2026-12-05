@@ -14,7 +14,6 @@ $slots = [
     'sun1' => 'Ahad 13/12, 7:00-8:00 malam | الأحد 13 ديسمبر، 7-8 مساءً',
     'sun2' => 'Ahad 13/12, 8:00-9:00 malam | الأحد 13 ديسمبر، 8-9 مساءً',
     'sun3' => 'Ahad 13/12, 9:00-10:00 malam | الأحد 13 ديسمبر، 9-10 مساءً',
-    'none' => 'Tidak dapat hadir | مش هقدر في المواعيد دي',
 ];
 
 function h($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
@@ -59,9 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Sila isi nama dan e-mel yang betul. | من فضلك اكتب الاسم وإيميل صحيح.';
     } elseif (!$picked) {
-        $error = 'Sila pilih sekurang-kurangnya satu pilihan. | اختار موعد واحد على الأقل.';
-    } elseif (in_array('none', $picked, true) && count($picked) > 1) {
-        $error = 'Pilih masa ATAU "tidak dapat hadir". | اختار مواعيد أو "مش هقدر"، مش الاتنين.';
+        $error = 'Sila pilih sekurang-kurangnya satu masa. | اختار موعد واحد على الأقل.';
     } else {
         $list = '';
         foreach ($picked as $k) $list .= '- ' . $slots[$k] . "\n";
@@ -141,15 +138,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <label class="t" for="email">E-mel | الإيميل</label>
     <input type="email" id="email" name="email" maxlength="120" required value="<?= h($email) ?>">
 
+    <?php
+      // Step 1 picks the day(s); step 2 shows that day's times. The day boxes have no
+      // name, so only slots[] is sent and the server-side checks above stay the same.
+      $days = ['sat' => ['Sabtu, 12 Disember', 'السبت 12 ديسمبر'], 'sun' => ['Ahad, 13 Disember', 'الأحد 13 ديسمبر']];
+      $dayPicked = function ($d) use ($picked) { foreach ($picked as $k) if (strpos($k, $d) === 0) return true; return false; };
+    ?>
     <fieldset>
-      <legend>Pilih semua masa yang sesuai | اختار كل المواعيد المناسبة</legend>
-      <?php foreach ($slots as $k => $label): [$ms, $ar] = explode(' | ', $label); ?>
+      <legend>1. Pilih hari | اختار اليوم</legend>
+      <?php foreach ($days as $d => [$ms, $ar]): ?>
         <label class="slot">
-          <input type="checkbox" name="slots[]" value="<?= h($k) ?>" <?= in_array($k, $picked, true) ? 'checked' : '' ?>>
+          <input type="checkbox" class="day" data-day="<?= h($d) ?>" <?= $dayPicked($d) ? 'checked' : '' ?>>
           <span><?= h($ms) ?><span class="ar" lang="ar"><?= h($ar) ?></span></span>
         </label>
       <?php endforeach; ?>
     </fieldset>
+
+    <?php foreach ($days as $d => [$dms, $dar]): ?>
+      <fieldset class="times" data-day="<?= h($d) ?>">
+        <legend>2. Pilih masa: <?= h($dms) ?> | اختار الموعد: <?= h($dar) ?></legend>
+        <?php foreach ($slots as $k => $label): if (strpos($k, $d) !== 0) continue;
+          [$ms, $ar] = explode(' | ', $label);
+          $msT = explode(', ', $ms, 2)[1] ?? $ms; $arT = explode('، ', $ar, 2)[1] ?? $ar; ?>
+          <label class="slot">
+            <input type="checkbox" name="slots[]" value="<?= h($k) ?>" <?= in_array($k, $picked, true) ? 'checked' : '' ?>>
+            <span><?= h($msT) ?><span class="ar" lang="ar"><?= h($arT) ?></span></span>
+          </label>
+        <?php endforeach; ?>
+      </fieldset>
+    <?php endforeach; ?>
 
     <label class="t" for="notes">Catatan (pilihan) | ملاحظات (اختياري)</label>
     <textarea id="notes" name="notes" rows="3" maxlength="500" dir="auto"><?= h($notes) ?></textarea>
@@ -158,6 +175,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <button type="submit">Hantar | إرسال</button>
   </form>
+  <script>
+  // Without JS every day's times stay visible, so the form still works.
+  (function () {
+    var form = document.querySelector('form');
+    var days = Array.prototype.slice.call(document.querySelectorAll('input.day'));
+    function group(d) { return document.querySelector('.times[data-day="' + d.dataset.day + '"]'); }
+    function sync() {
+      days.forEach(function (d) {
+        var g = group(d);
+        g.hidden = !d.checked;
+        if (!d.checked) g.querySelectorAll('input').forEach(function (i) { i.checked = false; });
+      });
+    }
+    // A leftover message would block the next submit, so any change clears it.
+    form.addEventListener('change', function () { days.forEach(function (d) { d.setCustomValidity(''); }); });
+    days.forEach(function (d) { d.addEventListener('change', sync); });
+    form.addEventListener('submit', function (e) {
+      for (var i = 0; i < days.length; i++) {
+        var d = days[i];
+        if (d.checked && !group(d).querySelector('input:checked')) {
+          d.setCustomValidity('Pilih masa untuk hari ini | اختار موعد لليوم ده');
+          d.reportValidity(); e.preventDefault(); return;
+        }
+      }
+      if (!days.some(function (d) { return d.checked; })) {
+        days[0].setCustomValidity('Pilih hari | اختار يوم');
+        days[0].reportValidity(); e.preventDefault();
+      }
+    });
+    sync();
+  })();
+  </script>
 <?php endif; ?>
 </main>
 </body>
