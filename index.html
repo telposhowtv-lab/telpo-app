@@ -480,10 +480,6 @@ button,select{font-family:inherit}
           </div>
           <sc-if value="{{ showPrices }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:#5A6480;text-align:center">الأسعار سارية من 1 أكتوبر حتى 31 ديسمبر 2026</span></sc-if>
         </div>
-        <div style="border:1px solid #E3E9F4;border-radius:18px;padding:18px;display:flex;gap:12px;align-items:flex-start">
-          <span style="flex:none;width:40px;height:40px;border-radius:50%;background:#E5F1FF;color:#0072FF;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1">verified_user</span></span>
-          <div style="display:flex;flex-direction:column;gap:3px;font-size:13.5px;line-height:1.65"><span style="font-weight:700">تنفذ الرحلة Track Global Tours</span><span style="color:#5A6480">وكالة سياحة مرخصة من وزارة السياحة الماليزية (MOTAC) · رقم الترخيص: [—]</span><button onClick="{{ goAbout }}" style="align-self:flex-start;background:none;border:0;padding:0;color:#0072FF;font-weight:600;font-size:13.5px;cursor:pointer">اعرف أكثر عنا</button></div>
-        </div>
       </aside>
     </div>
 
@@ -608,12 +604,6 @@ button,select{font-family:inherit}
   </section>
   <section style="max-width:1240px;margin:0 auto;padding:56px 28px 72px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px">
-      <div style="border:1px solid #E3E9F4;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px">
-        <span style="width:48px;height:48px;border-radius:50%;background:#E5F1FF;color:#0072FF;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1">verified_user</span></span>
-        <h2 style="margin:0;font-size:19px;font-weight:700">الشركة المنفذة</h2>
-        <p style="margin:0;font-size:14.5px;line-height:1.85;color:#3E4866">تنفذ رحلاتنا شركة Track Global Tours، وكالة سياحة مرخصة من وزارة السياحة والفنون والثقافة الماليزية (MOTAC).</p>
-        <span style="font-size:13.5px;font-weight:600">رقم الترخيص: [—]</span>
-      </div>
       <div style="border:1px solid #E3E9F4;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px">
         <span style="width:48px;height:48px;border-radius:50%;background:#E5F1FF;color:#0072FF;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1">payments</span></span>
         <h2 style="margin:0;font-size:19px;font-weight:700">الحجز والدفع</h2>
@@ -766,6 +756,7 @@ button,select{font-family:inherit}
                   </figure>
                 </sc-if>
                 <p style="margin:0;font-size:16px;line-height:2;color:#2B3552;text-wrap:pretty">{{ it.note }}</p>
+                <sc-if value="{{ it.hasHours }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:flex-start;gap:6px;font-size:14px;line-height:1.7;color:#2B3552"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;line-height:1.3;color:#0072FF">schedule</span><span><strong style="font-weight:700">مواعيد الفتح:</strong> {{ it.hours }}</span></span></sc-if>
                 <sc-if value="{{ it.hasInfo }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:1.6;color:#5A6480"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;line-height:1;color:#0072FF">{{ it.infoIcon }}</span>{{ it.info }}</span></sc-if>
               </div>
             </sc-for>
@@ -862,11 +853,14 @@ button,select{font-family:inherit}
         <sc-if value="{{ g.has_episodes }}" hint-placeholder-val="{{ false }}">
           <section style="display:flex;flex-direction:column;gap:12px">
             <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700"><span style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;color:#FF0000">smart_display</span>حلقات {{ city.name }} على القناة</h2>
-            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px">
+            <!-- Same cover cards as «اكتشافات تلبو شو» on the home page -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
               <sc-for list="{{ g.episodes }}" as="ep" hint-placeholder-count="2">
-                <a href="{{ ep.url }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;border:1px solid #E3E9F4;border-radius:14px;padding:12px 14px;color:#0E1B3D;background:#fff" style-hover="border-color:#FF0000">
-                  <span style="flex:none;width:40px;height:40px;border-radius:12px;background:#FFECEC;color:#FF0000;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1">play_arrow</span></span>
-                  <span style="font-size:14.5px;font-weight:600;line-height:1.5">{{ ep.title }}</span>
+                <a href="{{ ep.url }}" target="_blank" rel="noopener" style="position:relative;display:block;width:100%;min-width:0;color:inherit;border-radius:18px;overflow:hidden;aspect-ratio:16/8;background:#24467F;transition:transform .25s, box-shadow .25s" style-hover="transform:translateY(-3px);box-shadow:0 14px 30px rgba(14,27,61,.22)">
+                  <sc-if value="{{ ep.hasThumb }}" hint-placeholder-val="{{ false }}"><img src="{{ ep.thumb }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+                  <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,27,61,0) 40%,rgba(14,27,61,.88) 100%)"></div>
+                  <div style="position:absolute;right:0;left:0;bottom:0;padding:14px 16px;color:#fff;pointer-events:none"><span style="display:block;font-size:16px;font-weight:700;line-height:1.45;text-wrap:pretty">{{ ep.title }}</span></div>
+                  <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.95);color:#0072FF;display:grid;place-items:center;pointer-events:none;box-shadow:0 6px 20px rgba(14,27,61,.2)"><span style="font-family:'Material Symbols Rounded';font-size:32px;line-height:1">play_arrow</span></span>
                 </a>
               </sc-for>
             </div>
@@ -981,7 +975,7 @@ const DAY = {
   PUT: ['بوتراجايا', 'مسجد بوترا، مسجد تونكو ميزان الحديدي، بحيرة بوتراجايا، الحديقة النباتية والجناح المغربي، مول IOI.'],
   DEP: ['المغادرة', 'التوصيل إلى المطار للمغادرة.']
 };
-// Source: Track_Sales_B2B_Telpo_RateSheet_2026.pdf — [code, days, B2C price, name, image city, route, day plan, hotel nights]
+// Programs — [code, days, B2C price, name, image city, route, day plan, hotel nights]
 const RAW = [
   ['TRK-PKG-7D', 7, 2512, 'كوالالمبور ولنكاوي', 'LGK', ['KL', 'LGK', 'GEN'], 'ARR KL7 LGK LGK1 LGKKLF GEN DEP', { KL: 4, LGK: 2 }],
   ['TRK-PKG-9D', 9, 3120, 'كوالالمبور ولنكاوي وجنتنج', 'GEN', ['KL', 'LGK', 'GEN'], 'ARR KL1 KL2 LGK LGK1 LGK2 LGKKL GEN DEP', { KL: 5, LGK: 3 }],
@@ -1513,6 +1507,45 @@ GUIDES.melaka.article2 = [
 const PLACE_IMG = { 'melaka-2': 'assets/cities/place-melaka-2.webp', 'melaka-7': 'assets/cities/place-melaka-7.webp', 'cameron-1': 'assets/cities/place-cameron-1.webp', 'cameron-2': 'assets/cities/place-cameron-2.webp', 'cameron-4': 'assets/cities/place-cameron-4.webp', 'ipoh-2': 'assets/cities/place-ipoh-2.webp', 'ipoh-3': 'assets/cities/place-ipoh-3.webp', 'kelantan-1': 'assets/cities/place-kelantan-1.webp', 'kuala-lumpur-1': 'assets/cities/place-kuala-lumpur-1.webp', 'kuala-lumpur-2': 'assets/cities/place-kuala-lumpur-2.webp', 'kuala-lumpur-3': 'assets/cities/place-kuala-lumpur-3.webp', 'kuala-lumpur-4': 'assets/cities/place-kuala-lumpur-4.webp', 'malay-village-1': 'assets/cities/place-malay-village-1.webp', 'malay-village-3': 'assets/cities/place-malay-village-3.webp', 'malls-5': 'assets/cities/place-malls-5.webp', 'perlis-1': 'assets/cities/place-perlis-1.webp', 'port-dickson-1': 'assets/cities/place-port-dickson-1.webp', 'putrajaya-1': 'assets/cities/place-putrajaya-1.webp', 'putrajaya-4': 'assets/cities/place-putrajaya-4.webp', 'taman-negara-1': 'assets/cities/place-taman-negara-1.webp', 'taman-negara-3': 'assets/cities/place-taman-negara-3.webp', 'tioman-1': 'assets/cities/place-tioman-1.webp', 'tioman-3': 'assets/cities/place-tioman-3.webp', 'tioman-5': 'assets/cities/place-tioman-5.webp' };
 const BY_SLUG = Object.fromEntries(CITIES.map(c => [c.slug, c]));
 // Icon for a place's short note, shown as icon + text (a pill looked like a button).
+// Opening hours per place, keyed `city-slug|place name` (researched Dec 2026; places with no fixed hours are left out).
+const HOURS = {
+  'kuala-lumpur|حديقة KLCC': 'يوميًا 7 ص – 10 م · الدخول مجاني',
+  'kuala-lumpur|سوريا KLCC': 'يوميًا 10 ص – 10 م',
+  'kuala-lumpur|المسجد الوطني (نيجارا)': 'للزوار السبت–الخميس 9–12 ص و3–4 م و5:30–6:30 م · الجمعة بعد الظهر فقط · تتوقف الزيارة وقت الصلاة',
+  'kuala-lumpur|لالابورت': 'يوميًا 10 ص – 10 م',
+  'tioman|العبّارة من ميرسينج': 'الرحلات صباحية غالبًا بين 6 و11 ص · المواعيد تتغير مع المد والطقس',
+  'perlis|مسجد الحسين': 'يوميًا خارج أوقات الصلاة',
+  'perlis|مسجد علوي': 'يوميًا خارج أوقات الصلاة',
+  'perlis|المتحف والكهف': 'يوميًا 9 ص – 5 م · الدخول مجاني · يغلق أول أيام العيدين',
+  'perlis|مزرعة الفواكه': 'يوميًا 8 ص – 4 م شاملًا العطل',
+  'putrajaya|مسجد بوترا': 'للزوار السبت–الخميس 9 ص – 12:30 م و2–4 م و5:30–6 م · الجمعة 3–4 م و5:30–6 م',
+  'putrajaya|الجناح المغربي': '9 ص – 12 م و2–5 م · الجمعة 9–11 ص و3–5 م · يغلق يومًا في الأسبوع (تأكد قبل الذهاب)',
+  'putrajaya|مبنى رئاسة الوزراء': 'يُشاهد من الخارج فقط',
+  'malls|أضخم مول في ماليزيا': 'يوميًا 10 ص – 10 م',
+  'malls|لالابورت (بوكيت بينتانج سيتي سنتر)': 'يوميًا 10 ص – 10 م',
+  'malls|مول GM كلانج': 'يوميًا 10 ص – 10 م',
+  'malls|مول KWC': 'يوميًا 10 ص – 8 م تقريبًا',
+  'malls|سوريا KLCC': 'يوميًا 10 ص – 10 م',
+  'johor|مبنى البرلمان': 'يُشاهد من الخارج فقط',
+  'melaka|الساحة الهولندية ومبنى ستادهايز': 'الثلاثاء–الأحد 9 ص – 5:30 م (آخر دخول 4:30) · مغلق الاثنين',
+  'melaka|رحلة نهر ملاكا': 'يوميًا 9 ص – 11:30 م',
+  'melaka|مسجد مضيق ملاكا العائم': 'يوميًا 9 ص – 6:30 م · تتوقف الزيارة وقت الصلاة وظهر الجمعة',
+  'melaka|بيت مامي (Mamee)': 'يوميًا 10 ص – 6 م · مغلق الثلاثاء',
+  'melaka|مسجد كامبونج هولو': 'يوميًا خارج أوقات الصلاة',
+  'melaka|مسجد كامبونج كلينج': 'يوميًا خارج أوقات الصلاة',
+  'melaka|سوق بهلوان ووك (Pahlawan Walk)': 'المول يوميًا 10 ص – 10 م · السوق المفتوح ليالي نهاية الأسبوع 6 م – 12 ص',
+  'melaka|متحف قصر السلطنة': 'الثلاثاء–الأحد 9 ص – 5:30 م (آخر دخول 4:30) · مغلق الاثنين',
+  'melaka|برج تامينج ساري': 'يوميًا 10 ص – 11 م',
+  'cameron|مزارع BOH للشاي': 'الثلاثاء–الأحد 8:30 ص – 4:30 م · مغلق الاثنين',
+  'cameron|مزرعة كاميرون فالي للشاي': 'الاثنين–الجمعة 8:30 ص – 6 م · السبت والأحد 8 ص – 7 م',
+  'cameron|سنترم': 'يوميًا 10 ص – 10 م تقريبًا',
+  'cameron|السوق الليلي': 'الجمعة والسبت 5 م – 11 م',
+  'kelantan|بازار ستي خديجة': 'يوميًا نحو 7:30 ص – 5:30 م',
+  'kelantan|المسجد على هيئة الحرم المكي': 'يوميًا خارج أوقات الصلاة',
+  'ipoh|بحيرة المرآة': 'يوميًا 9 ص – 6 م (آخر قارب نحو 5:30 م)',
+  'ipoh|حديقة جبل لانج': 'يوميًا نحو 8:30 ص – 6 م',
+  'ipoh|قلعة كيليز': 'يوميًا 9:30 ص – 10 م (آخر دخول 9:30 م)',
+};
 const infoIcon = t => typeof t !== 'string' ? '' :
   /رينجت|دولار/.test(t) ? 'payments' :
   /صباح|مساء|غروب|بعد|الساعة|الجمعة|نهار|ليل|وقت|دقيقة|يغلق|يومًا/.test(t) ? 'schedule' :
@@ -1730,7 +1763,7 @@ class Component extends DCLogic {
   guideVals(c) {
     const g = GUIDES[c.slug] || {};
     // place images: x[3] = image set in the guide, else the Pexels one from PLACE_IMG; x[4] sets the caption credit.
-    const lst = (a, sec) => (a || []).filter(x => x && x[0]).map((x, i, arr) => { const stock = sec === 'place' && !x[3] ? PLACE_IMG[`${c.slug}-${i + 1}`] || '' : ''; const img = x[3] || stock; const credit = typeof x[4] === 'string' ? x[4] : stock ? 'Pexels' : ''; return { img, hasImg: !!img, credit, hasCredit: !!credit, infoIcon: infoIcon(x[2]), n: i + 1, key: `${sec}-${c.slug}-${i + 1}`, name: x[0], note: x[1] || '', info: x[2] || '', hasInfo: !!x[2], dot: x[2] === 'meal' ? '#F08A00' : x[2] === 'rest' ? '#22B5D8' : '#0072FF', isBreak: x[2] === 'meal' || x[2] === 'rest', breakIcon: x[2] === 'meal' ? 'restaurant' : 'bed', breakLabel: x[2] === 'meal' ? 'وجبة' : 'راحة', line: i < arr.length - 1 ? 1 : 0 }; });
+    const lst = (a, sec) => (a || []).filter(x => x && x[0]).map((x, i, arr) => { const stock = sec === 'place' && !x[3] ? PLACE_IMG[`${c.slug}-${i + 1}`] || '' : ''; const img = x[3] || stock; const credit = typeof x[4] === 'string' ? x[4] : stock ? 'Pexels' : ''; return { img, hasImg: !!img, credit, hasCredit: !!credit, infoIcon: infoIcon(x[2]), hours: sec === 'place' ? HOURS[`${c.slug}|${x[0]}`] || '' : '', hasHours: sec === 'place' && !!HOURS[`${c.slug}|${x[0]}`], n: i + 1, key: `${sec}-${c.slug}-${i + 1}`, name: x[0], note: x[1] || '', info: x[2] || '', hasInfo: !!x[2], dot: x[2] === 'meal' ? '#F08A00' : x[2] === 'rest' ? '#22B5D8' : '#0072FF', isBreak: x[2] === 'meal' || x[2] === 'rest', breakIcon: x[2] === 'meal' ? 'restaurant' : 'bed', breakLabel: x[2] === 'meal' ? 'وجبة' : 'راحة', line: i < arr.length - 1 ? 1 : 0 }; });
     // plan2 = second day; tabs appear only when a city has it
     const hasDays = !!(g.plan2 && g.plan2.length);
     const day = hasDays && this.state.planDay === 2 ? 2 : 1;
@@ -1739,6 +1772,9 @@ class Component extends DCLogic {
     const stayAll = (g.stay || []).filter(x => x && x[0]).map((x, i) => { const o = (x[2] && typeof x[2] === 'object') ? x[2] : {}; return { key: `stay-${c.slug}-${i + 1}`, name: x[0], note: x[1] || '', sponsor: !!o.sponsor, img: o.img || '', site: o.site || '', hasSite: !!o.site, perks: (o.perks || []).map(t => ({ t })), map: o.map || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[0] + ' ' + c.name)}`, ask: this.wa(`مرحبًا، أرغب في الاستفسار عن الإقامة في ${x[0]}\nمن دليل: ${c.name}`) }; });
     const places = lst(g.places, 'place'), stay = lst(g.stay), food = lst(g.food), tips = lst(g.tips);
     const video = this.yt(g.video);
+    // Episodes as cover cards at the end of the article; a single `video` joins the list instead of sitting on top.
+    const epList = (video.has && !(g.episodes || []).some(([, u]) => this.yt(u).url === video.url) ? [[`حلقة ${c.name}`, g.video]] : []).concat(g.episodes || []);
+    const eps = epList.map(([title, url]) => { const y = this.yt(url); return { title, url: y.url || url, thumb: y.thumb, hasThumb: !!y.hasThumb }; });
     const dash = 'يُضاف قريبًا';
     return {
       intro: g.intro || `دليل شامل لـ${c.name} من تجربتنا في التصوير: الأماكن، والتنقل، والسكن، والأكل.`,
@@ -1747,9 +1783,9 @@ class Component extends DCLogic {
       places, stay, food, tips, video, plan, has_plan: !!plan.length, hasDays, dayTabs,
       article: (g.article || []).map(t => ({ t })), has_article: !!(g.article && g.article.length), articleTitle: `حكاية ${c.name}`,
       article2: (g.article2 || []).map(t => ({ t })), has_article2: !!(g.article2 && g.article2.length), article2Title: g.article2Title || '',
-      episodes: (g.episodes || []).map(([title, url]) => ({ title, url })), has_episodes: !!(g.episodes && g.episodes.length),
+      episodes: eps, has_episodes: !!eps.length,
       staySponsor: stayAll.filter(h => h.sponsor), stayOthers: stayAll.filter(h => !h.sponsor), hasStayOthers: stayAll.some(h => !h.sponsor),
-      has_places: !!places.length, has_stay: !!stay.length, has_food: !!food.length, has_tips: !!tips.length, has_video: video.has
+      has_places: !!places.length, has_stay: !!stay.length, has_food: !!food.length, has_tips: !!tips.length, has_video: false
     };
   }
 
