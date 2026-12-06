@@ -1,7 +1,7 @@
 <?php
 // ====== عدّل السطرين دول قبل الرفع ======
-const TEAM_EMAIL = 'telpo@alfasoha.edu.my';   // الإيميل اللي يستقبل الردود
-const FROM_EMAIL = 'telposhow.tv@gmail.com';   // إيميل على دومين الموقع نفسه، مثل no-reply@yourdomain.com
+const TEAM_EMAIL = 'info@telposhow.com';   // الإيميل اللي يستقبل الردود
+const FROM_EMAIL = 'info@telposhow.com';   // إيميل على دومين الموقع نفسه، مثل no-reply@yourdomain.com
 // ==========================================
 
 date_default_timezone_set('Asia/Kuala_Lumpur');
