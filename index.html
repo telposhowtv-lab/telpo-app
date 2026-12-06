@@ -32,6 +32,11 @@
     window.clarity("set", "wa_message", msg.slice(0, 80));
     window.clarity("event", "whatsapp_click");
   }, true);
+  /* Home page only: start downloading the first banner image right away (it's the largest thing on screen). */
+  if (!/[?&](city|program|page)=/.test(location.search)) {
+    var pl = document.createElement("link"); pl.rel = "preload"; pl.as = "image"; pl.href = "assets/hero-langkawi.webp";
+    pl.setAttribute("fetchpriority", "high"); document.head.appendChild(pl);
+  }
 })();
 </script>
 <script src="./support.js"></script>
@@ -43,7 +48,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Aref+Ruqaa:wght@700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;display=block">
-<script src="./image-slot.js?v=3"></script>
+<script src="./image-slot.js?v=4"></script>
 <style>
 html,body{margin:0;background:#fff}
 *{box-sizing:border-box}
@@ -727,9 +732,14 @@ button,select{font-family:inherit}
         <sc-if value="{{ g.has_article }}" hint-placeholder-val="{{ false }}">
           <article style="display:flex;flex-direction:column;gap:14px;max-width:760px">
             <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700"><span style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;color:#0072FF">menu_book</span>{{ g.articleTitle }}</h2>
-            <sc-for list="{{ g.article }}" as="pa" hint-placeholder-count="3">
-              <p style="margin:0;font-size:16px;line-height:2;color:#2B3552;text-wrap:pretty">{{ pa.t }}</p>
-            </sc-for>
+            <!-- Intro shows 3 lines (3 × 32px); the rest opens with «اقرأ المزيد» -->
+            <div style="position:relative;display:flex;flex-direction:column;gap:14px;overflow:hidden;max-height:{{ g.artMax }}">
+              <sc-for list="{{ g.article }}" as="pa" hint-placeholder-count="3">
+                <p style="margin:0;font-size:16px;line-height:2;color:#2B3552;text-wrap:pretty">{{ pa.t }}</p>
+              </sc-for>
+              <sc-if value="{{ g.artShut }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);pointer-events:none"></div></sc-if>
+            </div>
+            <button type="button" onClick="{{ g.artToggle }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;color:#0072FF;font-size:14.5px;font-weight:700;cursor:pointer">{{ g.artLabel }}<span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1">{{ g.artIcon }}</span></button>
           </article>
         </sc-if>
 
@@ -737,9 +747,13 @@ button,select{font-family:inherit}
           <article style="display:flex;flex-direction:column;gap:14px;max-width:760px">
             <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:#EAF3FF;color:#0060D6;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600"><span style="font-family:'Material Symbols Rounded';font-size:17px;line-height:1">smart_display</span>من الحلقة الثانية</span>
             <h2 style="margin:0;font-size:24px;font-weight:700;line-height:1.5">{{ g.article2Title }}</h2>
-            <sc-for list="{{ g.article2 }}" as="pa" hint-placeholder-count="3">
-              <p style="margin:0;font-size:16px;line-height:2;color:#2B3552;text-wrap:pretty">{{ pa.t }}</p>
-            </sc-for>
+            <div style="position:relative;display:flex;flex-direction:column;gap:14px;overflow:hidden;max-height:{{ g.art2Max }}">
+              <sc-for list="{{ g.article2 }}" as="pa" hint-placeholder-count="3">
+                <p style="margin:0;font-size:16px;line-height:2;color:#2B3552;text-wrap:pretty">{{ pa.t }}</p>
+              </sc-for>
+              <sc-if value="{{ g.art2Shut }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);pointer-events:none"></div></sc-if>
+            </div>
+            <button type="button" onClick="{{ g.art2Toggle }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;color:#0072FF;font-size:14.5px;font-weight:700;cursor:pointer">{{ g.art2Label }}<span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1">{{ g.art2Icon }}</span></button>
           </article>
         </sc-if>
 
@@ -855,7 +869,7 @@ button,select{font-family:inherit}
 
         <sc-if value="{{ g.has_episodes }}" hint-placeholder-val="{{ false }}">
           <section style="display:flex;flex-direction:column;gap:12px">
-            <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700"><span style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;color:#FF0000">smart_display</span>حلقات {{ city.name }} على القناة</h2>
+            <h2 style="margin:0;font-size:22px;font-weight:700"><a href="{{ g.epListUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;color:#0E1B3D" style-hover="color:#FF0000"><span style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;color:#FF0000">smart_display</span>حلقات {{ city.name }} على القناة<span style="display:inline-flex;align-items:center;gap:4px;border:1px solid #FFC9C9;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:#D00000">كل الحلقات على يوتيوب<span data-arrow="" style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1">arrow_back</span></span></a></h2>
             <!-- Small episode cards: YouTube covers are low-res, so they stay at most 220px wide (sharp) -->
             <div style="display:flex;flex-wrap:wrap;gap:14px">
               <sc-for list="{{ g.episodes }}" as="ep" hint-placeholder-count="2">
@@ -1065,7 +1079,7 @@ const GUIDES = {
     added: '2026-11-21',
     intro: 'مدينة التاريخ على مضيق ملاكا: مبانٍ حمراء من العهد الهولندي، وبقايا حصن وكنيسة برتغالية عمرها أكثر من 500 سنة، ونهر تضيء جسوره ليلًا، ومسجد يبدو عائمًا على البحر وقت الغروب.',
     best: 'طوال العام',
-    days: 'من يوم إلى 3 أيام',
+    days: 'يومان',
     getThere: 'نحو ساعتين بالسيارة من كوالالمبور',
     video: '',
     places: [
@@ -1132,6 +1146,9 @@ const YT = id => 'https://www.youtube.com/watch?v=' + id;
 Object.assign(GUIDES, {
   'malay-village': {
     added: '2026-11-21',
+    best: 'موسم الفاكهة من يونيو إلى أغسطس، والزيارة نهارًا أفضل',
+    days: 'يومان',
+    getThere: 'بالسيارة، والجزء الأخير طريق جبلي بين الغابات',
     intro: 'السفر إلى القرية عادة يفعلها الماليزيون في كل إجازة: طريق بين الغابات، وبيوت خشبية مرفوعة عن الأرض، وأشجار فواكه في كل مكان، وأهل طيبون يستقبلونك ببساطة.',
     video: YT('8MiZJZwZ588'),
     episodes: [['زيارة القرية الماليزية · الجزء الأول', YT('8MiZJZwZ588')], ['الغابة تبتلع البيوت · الجزء الثاني', YT('Kbm8K2vWge8')]],
@@ -1159,6 +1176,7 @@ Object.assign(GUIDES, {
 
   cameron: {
     added: '2026-11-21',
+    days: '3 أيام',
     intro: 'مرتفعات خضراء على ارتفاع نحو 1500 متر في ولاية باهانج: مزارع شاي ممتدة، وفراولة، وسحاب ينزل على الجبال، وجو بارد كأنك في أوروبا.',
     best: 'طوال العام، والزحمة أكثر في يوليو وأغسطس',
     getThere: 'نحو 350 كم من كوالالمبور، والطريق جبلي متعرج',
@@ -1205,6 +1223,8 @@ Object.assign(GUIDES, {
 
   kelantan: {
     added: '2026-11-21',
+    best: 'من مارس إلى أكتوبر، وتجنّب موسم الأمطار من نوفمبر إلى فبراير',
+    days: '3 أيام',
     intro: 'ولاية على الساحل الشمالي الشرقي عاصمتها كوتا بارو، 96% من سكانها مسلمون، تشتهر بمدارس تحفيظ القرآن وبارتباط أهلها بمكة، وبأكل حلو المذاق لا يشبه بقية ماليزيا.',
     getThere: 'قطار النوم من كوالالمبور نحو 10 ساعات، والتذكرة نحو 38 رينجت',
     video: YT('UfJgCn8qWeY'),
@@ -1236,6 +1256,8 @@ Object.assign(GUIDES, {
 
   ipoh: {
     added: '2026-11-21',
+    best: 'طوال العام، والصباح أفضل قبل الحر',
+    days: 'يوم واحد',
     intro: 'عاصمة ولاية بيراك على بُعد نحو 200 كم شمال كوالالمبور، تشتهر بالجبال والكهوف الكلسية التي يتجاوز عمرها ملايين السنين، وبالمعمار البريطاني القديم.',
     getThere: 'نحو 200 كم شمال كوالالمبور',
     video: YT('GEg6-tXCASc'),
@@ -1262,6 +1284,8 @@ Object.assign(GUIDES, {
 
   perlis: {
     added: '2026-11-21',
+    best: 'من ديسمبر إلى أبريل، حين يقل المطر',
+    days: 'يومان',
     intro: 'أصغر ولاية في ماليزيا، في أقصى الشمال الغربي على حدود تايلاند. هادئة بلا مبانٍ عالية، تغطيها حقول الأرز، وأهلها طيبون، وفيها من أجمل مساجد ماليزيا.',
     getThere: 'بالقطار من كوالالمبور نحو 5 ساعات',
     video: YT('l3Og9S1f50M'),
@@ -1294,6 +1318,9 @@ Object.assign(GUIDES, {
 
   putrajaya: {
     added: '2026-11-21',
+    best: 'طوال العام، والعصر أجمل للمساجد والبحيرة',
+    days: 'يومان',
+    getThere: 'نحو 30 دقيقة بالسيارة من كوالالمبور',
     intro: 'العاصمة الإدارية لماليزيا، بُنيت من الصفر منذ 1995 على أرض كانت غابات ومزارع مطاط. أكثر من 35% منها حدائق وبحيرات، وتتصل أحياؤها بجسور معمارية فوق بحيرة صناعية.',
     video: YT('88atnS6FdG0'),
     episodes: [['جزء من قصر الحمراء في ماليزيا', YT('88atnS6FdG0')], ['هل يسكن العرب في بوتراجايا؟', YT('E4tv0fG-H4s')]],
@@ -1350,6 +1377,9 @@ Object.assign(GUIDES, {
 
   malls: {
     added: '2026-11-21',
+    best: 'طوال العام، وأيام الأسبوع أهدأ من العطلات',
+    days: '4 أيام، يوم لكل مول',
+    getThere: 'كلها في كوالالمبور وما حولها',
     intro: 'ماليزيا جنة التسوق: مولات ضخمة بمستويات أسعار مختلفة، من الفاخر حتى الجملة. هذه أهم المولات التي زرناها وصوّرناها لك.',
     video: YT('yKlek5En0jY'),
     episodes: [['أضخم مول في ماليزيا', YT('yKlek5En0jY')], ['من سجن مخيف إلى مول ياباني', YT('XYh4D-_ThQc')], ['أرخص مول في كوالالمبور', YT('YPFzexLlpX4')], ['أرخص مول KWC', YT('UHGnDgOxHJA')], ['كوالالمبور في 48 ساعة', YT('WeqRtUlEFAg')]],
@@ -1374,6 +1404,9 @@ Object.assign(GUIDES, {
 
   johor: {
     added: '2026-11-21',
+    best: 'طوال العام',
+    days: '3 أيام',
+    getThere: 'نحو 4 ساعات بالسيارة من كوالالمبور',
     intro: 'ولاية في أقصى جنوب ماليزيا على حدود سنغافورة، تشتهر بجامعاتها الكبيرة وبواجهاتها البحرية، ومنها ميناء العبّارات إلى جزيرة تيومان.',
     video: YT('qdnEx_H36vc'),
     episodes: [['جولة جوهور الكاملة', YT('qdnEx_H36vc')], ['الحياة في جوهور كطالب', YT('JkKZm_16plk')], ['جامعة UTM مدينة متكاملة', YT('So3CSrGYap4')]],
@@ -1396,6 +1429,9 @@ Object.assign(GUIDES, {
 
   'kuala-lumpur': {
     added: '2026-11-21',
+    best: 'طوال العام',
+    days: '3 أيام',
+    getThere: 'نحو ساعة بالسيارة من مطار كوالالمبور الدولي',
     intro: 'عاصمة ماليزيا: برجا بتروناس، وحدائق في قلب المدينة، ومساجد كبيرة، ومولات لا تنتهي، وشلالات وطبيعة على بُعد ساعة.',
     video: YT('WeqRtUlEFAg'),
     episodes: [['كوالالمبور في 48 ساعة', YT('WeqRtUlEFAg')], ['أجمل شلالات الغابة قرب كوالالمبور', YT('XDDEa8V65G8')], ['المسجد الوطني في التراويح', YT('zyBbdPJjjsk')], ['جربت 6 مطاعم برجر في كوالالمبور', YT('iiT33LE_XsQ')]],
@@ -1430,6 +1466,9 @@ Object.assign(GUIDES, {
 
   'taman-negara': {
     added: '2026-11-21',
+    best: 'من مارس إلى سبتمبر، وتجنّب موسم الأمطار من نوفمبر إلى يناير',
+    days: 'يوم إلى يومين',
+    getThere: 'نحو 4 ساعات بالسيارة من كوالالمبور',
     intro: 'من أقدم الغابات المطيرة في العالم بعمر يُقدَّر بنحو 130 مليون سنة. تتنقل فيها بالقارب في نهر لونه كالشاي، وتمشي بين أشجار عملاقة حتى تصل إلى الشلالات.',
     video: YT('sYpssUi7mLo'),
     episodes: [['130 مليون سنة · غابات تامان نيجارا', YT('sYpssUi7mLo')]],
@@ -1917,6 +1956,9 @@ class Component extends DCLogic {
       else if (s.screen !== 'home') p.set('page', s.screen);
       const qs = p.toString(), url = location.pathname + (qs ? '?' + qs : '') + location.hash;
       if (url !== location.pathname + location.search + location.hash) history.pushState(null, '', url);
+      // Clarity: tag every page (home, city-kelantan, program-TELPO-7D…) so recordings and heatmaps can be filtered per page
+      const tag = s.screen === 'city' ? 'city-' + s.city : s.screen === 'program' ? 'program-' + p.get('program') : s.screen || 'home';
+      if (window.clarity && this._ctag !== tag) { this._ctag = tag; window.clarity('set', 'page', tag); }
     } catch (e) {}
   }
   yt(raw) {
@@ -2077,7 +2119,12 @@ class Component extends DCLogic {
       places, stay, food, tips, video, plan, has_plan: !!plan.length, hasDays, dayTabs, hasDayTitle, dayTitle,
       article: (g.article || []).map(t => ({ t })), has_article: !!(g.article && g.article.length), articleTitle: `حكاية ${c.name}`,
       article2: (g.article2 || []).map(t => ({ t })), has_article2: !!(g.article2 && g.article2.length), article2Title: g.article2Title || '',
+      ...[['art', 'artOpen'], ['art2', 'art2Open']].reduce((o, [k, sk]) => { const open = this.state[sk] === c.slug; return Object.assign(o, {
+        [k + 'Max']: open ? 'none' : '96px', [k + 'Shut']: !open, [k + 'Label']: open ? 'إخفاء' : 'اقرأ المزيد', [k + 'Icon']: open ? 'expand_less' : 'expand_more',
+        [k + 'Toggle']: () => this.setState({ [sk]: open ? null : c.slug }) }); }, {}),
       episodes: eps, has_episodes: !!eps.length,
+      // Heading opens the city's playlist if set (playlist: 'https://www.youtube.com/playlist?list=…'), else a channel search for the city
+      epListUrl: g.playlist || `https://www.youtube.com/@Telposhow/search?query=${encodeURIComponent(c.name)}`,
       staySponsor: stayAll.filter(h => h.sponsor), stayOthers: stayAll.filter(h => !h.sponsor), hasStayOthers: stayAll.some(h => !h.sponsor),
       has_places: !!places.length, has_stay: !!stay.length, has_food: !!food.length, has_tips: !!tips.length, has_video: false
     };

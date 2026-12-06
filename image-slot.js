@@ -1096,7 +1096,9 @@
       // data:image/ URLs from it. The `src` attribute is author-controlled
       // (Claude wrote it into the HTML) so it passes through unchanged.
       let stored = this.id ? getSlot(this.id) : this._local;
-      if (stored && stored.u && !/^data:image\//i.test(stored.u)) stored = null;
+      // Also accept the site's own image files (./assets/slots/…), so the sidecar
+      // stays small instead of carrying every picture as base64.
+      if (stored && stored.u && !/^data:image\//i.test(stored.u) && !/^\.\/assets\/slots\/[\w.-]+\.(webp|jpe?g|png)$/i.test(stored.u)) stored = null;
       const srcAttr = this.getAttribute('src') || '';
       this._userUrl = (stored && stored.u) || null;
       // An unrendered template binding ("{{ city.img }}") is not a URL yet.
