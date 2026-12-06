@@ -775,6 +775,13 @@ button,select{font-family:inherit}
         <sc-if value="{{ g.has_plan }}" hint-placeholder-val="{{ false }}">
           <section style="display:flex;flex-direction:column;gap:14px">
             <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700"><span style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;color:#0072FF">route</span>ترتيب المشاوير</h2>
+            <sc-if value="{{ g.hasDays }}" hint-placeholder-val="{{ false }}">
+              <div role="tablist" aria-label="أيام الرحلة" style="display:flex;gap:8px;flex-wrap:wrap">
+                <sc-for list="{{ g.dayTabs }}" as="dt" hint-placeholder-count="2">
+                  <button type="button" role="tab" aria-selected="{{ dt.on }}" onClick="{{ dt.pick }}" style="display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:700;cursor:pointer;border:1px solid {{ dt.bd }};background:{{ dt.bg }};color:{{ dt.fg }}"><span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">calendar_today</span>{{ dt.label }}</button>
+                </sc-for>
+              </div>
+            </sc-if>
             <div style="background:#F7F9FD;border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:0">
               <sc-for list="{{ g.plan }}" as="st" hint-placeholder-count="4">
                 <div style="display:flex;gap:14px;align-items:stretch">
@@ -1068,7 +1075,7 @@ const GUIDES = {
       ['معرض السفينة للخط العربي', 'سفينة ضخمة خلف فندق المظفر تحتضن معرضًا للخط العربي والفنون الإسلامية، وورشًا لتعليم الخط وتلاوة القرآن. أبرز ما فيها سينما تُشاهد بالنظارات، تعرض قصص الإسراء والمعراج والهجرة النبوية وقصص الأنبياء، فيعيش المشاهد تفاصيل القصة كأنه داخلها.', 'لا تفوّت السينما'],
       ['مسجد مضيق ملاكا العائم', 'مسجد حديث يمزج الطراز الإسلامي بفن الملايو، شُيّد على مياه المضيق فيبدو كأنه يطفو فوقها. وللحصول على المشهد كاملًا، شاهده من الضفة المقابلة.', 'أجمل وقت: الغروب', 'assets/cities/place-melaka-6.webp', 'تلبو شو'],
       ['التمشية الليلية', 'تكتسي الجسور والأشجار والممرات بالأضواء ليلًا، فيصبح المشي في ملاكا متعة حقيقية، خصوصًا للأطفال حين يكون الجو لطيفًا.', 'بعد الغروب'],
-      ['بيت مامي (Mamee)','تعرف ماليزيا كلها سناكس مامي، وقد خرجت هذه الشركة من ملاكا. في بيتها هنا ركن يشبه كيدزانيا مصغّرة: يرى فيه الأطفال كيف تُصنع النودلز، ويلوّنون كوبهم ويجهّزونه بأيديهم. ممتع للصغار، وللكبار أيضًا كما جرّبنا في الحلقة.', 'مناسب جدًا للأطفال'],
+      ['بيت مامي (Mamee)','تعرف ماليزيا كلها سناكس مامي، وقد خرجت هذه الشركة من ملاكا. في بيتها هنا ركن يشبه كيدزانيا مصغّرة: يرى فيه الأطفال كيف تُصنع النودلز، ويلوّنون كوبهم ويجهّزونه بأيديهم. ممتع للصغار، وللكبار أيضًا كما جرّبنا في الحلقة.', 'مناسب جدًا للأطفال', 'assets/cities/place-melaka-mamee.webp', 'تلبو شو'],
       ['مسجد كامبونج هولو', 'من أقدم المساجد في ماليزيا، بُني نحو عام 1728 في العهد الهولندي. لا قبة فيه، بل سقف هرمي من ثلاث طبقات يناسب الأمطار الاستوائية، ومئذنة منفصلة تشبه الباغودا الصينية. في الداخل سقف خشبي عالٍ على أعمدة ضخمة ومنبر خشبي أثري، وفي الفناء طبل يُقرع قبل الفجر وحوض الوضوء التقليدي.', 'وسط المدينة القديمة', 'assets/cities/place-melaka-hulu.webp', 'Slleong · ويكيميديا (CC0)'],
       ['سوق بهلوان ووك (Pahlawan Walk)', 'سوق للحِرَف والحلويات والسناكس الماليزية: مشغولات من الخشب وقشر جوز الهند والخوص، وهاون الحجر الذي يُطحن فيه السامبال، ومجسمات خشبية لسيارات ومراكب، وحقائب من الباتيك، وأكياس الكيروبوك وجولا ملاكا.', 'مجسم السيارة الخشبية نحو 15 رينجت'],
       ['مسجد كامبونج كلينج', 'على بُعد دقائق مشيًا من مسجد كامبونج هولو، ويعود إلى منتصف القرن الثامن عشر. يجمع طرازه بين فن الملايو واللمسات الصينية والهندية، ومئذنته البيضاء ذات الطوابق من أجمل ما في المدينة القديمة.', 'دقائق مشيًا من مسجد كامبونج هولو', 'assets/cities/place-melaka-kling.webp', 'Marcin Konsek · ويكيميديا (CC BY-SA 4.0)'],
@@ -1083,6 +1090,14 @@ const GUIDES = {
       ['قبل الغروب', 'فترة راحة في الفندق، فالسفينة خلف فندق المظفر مباشرة.', 'rest'],
       ['الغروب', 'مسجد مضيق ملاكا العائم.'],
       ['المساء', 'عشاء، ثم رحلة نهر ملاكا والتمشية الليلية بين الأضواء.', 'meal']
+    ],
+    plan2: [
+      ['الصباح', 'بيت مامي: جولة النودلز وتلوين الكوب، ممتعة للأطفال.'],
+      ['قبل الظهر', 'مسجد كامبونج هولو وقصته، ثم مسجد كامبونج كلينج على بُعد دقائق مشيًا.'],
+      ['الظهر', 'صلاة الظهر في أحد المسجدين، ثم غداء وعصير البطيخ في البطيخة.', 'meal'],
+      ['العصر', 'متحف قصر السلطنة وحديقته.'],
+      ['قبل الغروب', 'برج تامينج ساري لرؤية المدينة من الأعلى.'],
+      ['المساء', 'سوق بهلوان ووك للحِرَف والسناكس والهدايا، ثم العشاء.', 'meal']
     ],
     stay: [
       ['فندق المظفر (Hotel Muzaffar)', 'استضافنا الفندق في الحلقة. يبعد 16 إلى 18 دقيقة بالسيارة عن وسط المدينة، بعيدًا عن الزحمة. ديكور إسلامي وسقف عالٍ، وغرف عادية واسعة، وأجنحة ملكية أغلى سعرًا، وإطلالة على السفينة. بعض الأثاث قديم نسبيًا.', { sponsor: true, perks: ['مصلى', 'حمام سباحة', 'كافتيريا', 'أجنحة ملكية', 'بجوار معرض السفينة'], map: 'https://www.google.com/maps/search/?api=1&query=Hotel+Muzaffar+Melaka', site: 'https://mudzaffarhotel.com/', img: 'assets/cities/stay-melaka-1.webp' }],
@@ -1715,7 +1730,11 @@ class Component extends DCLogic {
     const g = GUIDES[c.slug] || {};
     // place images: x[3] = image set in the guide, else the Pexels one from PLACE_IMG; x[4] sets the caption credit.
     const lst = (a, sec) => (a || []).filter(x => x && x[0]).map((x, i, arr) => { const stock = sec === 'place' && !x[3] ? PLACE_IMG[`${c.slug}-${i + 1}`] || '' : ''; const img = x[3] || stock; const credit = typeof x[4] === 'string' ? x[4] : stock ? 'Pexels' : ''; return { img, hasImg: !!img, credit, hasCredit: !!credit, infoIcon: infoIcon(x[2]), n: i + 1, key: `${sec}-${c.slug}-${i + 1}`, name: x[0], note: x[1] || '', info: x[2] || '', hasInfo: !!x[2], dot: x[2] === 'meal' ? '#F08A00' : x[2] === 'rest' ? '#22B5D8' : '#0072FF', isBreak: x[2] === 'meal' || x[2] === 'rest', breakIcon: x[2] === 'meal' ? 'restaurant' : 'bed', breakLabel: x[2] === 'meal' ? 'وجبة' : 'راحة', line: i < arr.length - 1 ? 1 : 0 }; });
-    const plan = lst(g.plan, 'plan');
+    // plan2 = second day; tabs appear only when a city has it
+    const hasDays = !!(g.plan2 && g.plan2.length);
+    const day = hasDays && this.state.planDay === 2 ? 2 : 1;
+    const plan = lst(day === 2 ? g.plan2 : g.plan, day === 2 ? 'plan2' : 'plan');
+    const dayTabs = [[1, 'اليوم الأول'], [2, 'اليوم الثاني']].map(([n, label]) => { const on = n === day; return { label, on: on ? 'true' : 'false', bg: on ? '#0072FF' : '#fff', fg: on ? '#fff' : '#0E1B3D', bd: on ? '#0072FF' : '#D5DEEC', pick: () => this.setState({ planDay: n }) }; });
     const stayAll = (g.stay || []).filter(x => x && x[0]).map((x, i) => { const o = (x[2] && typeof x[2] === 'object') ? x[2] : {}; return { key: `stay-${c.slug}-${i + 1}`, name: x[0], note: x[1] || '', sponsor: !!o.sponsor, img: o.img || '', site: o.site || '', hasSite: !!o.site, perks: (o.perks || []).map(t => ({ t })), map: o.map || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[0] + ' ' + c.name)}`, ask: this.wa(`مرحبًا، أرغب في الاستفسار عن الإقامة في ${x[0]}\nمن دليل: ${c.name}`) }; });
     const places = lst(g.places, 'place'), stay = lst(g.stay), food = lst(g.food), tips = lst(g.tips);
     const video = this.yt(g.video);
@@ -1724,7 +1743,7 @@ class Component extends DCLogic {
       intro: g.intro || `دليل شامل لـ${c.name} من تجربتنا في التصوير: الأماكن، والتنقل، والسكن، والأكل.`,
       empty: !g.intro && !places.length,
       facts: [['wb_sunny', 'أفضل وقت للزيارة', g.best], ['schedule', 'كم يومًا تكفي', g.days], ['directions_car', 'كيف تصل', g.getThere]].map(([icon, label, v]) => ({ icon, label, value: v || dash })),
-      places, stay, food, tips, video, plan, has_plan: !!plan.length,
+      places, stay, food, tips, video, plan, has_plan: !!plan.length, hasDays, dayTabs,
       article: (g.article || []).map(t => ({ t })), has_article: !!(g.article && g.article.length), articleTitle: `حكاية ${c.name}`,
       article2: (g.article2 || []).map(t => ({ t })), has_article2: !!(g.article2 && g.article2.length), article2Title: g.article2Title || '',
       episodes: (g.episodes || []).map(([title, url]) => ({ title, url })), has_episodes: !!(g.episodes && g.episodes.length),
