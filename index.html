@@ -1027,7 +1027,8 @@ const NAMES = {
   'TRK-PKG-13D': ['العائلة على راحتها', 'نفس المغامرة بإيقاع أهدى'],
   'TRK-PKG-14D': ['ماليزيا كاملة', 'من أولها لآخرها، بكل تفاصيلها']
 };
-const IMG = { 'TRK-PKG-10P': './assets/program-10p.jpg?v=2', 'TRK-PKG-11D': './assets/program-11d.jpg', 'TRK-PKG-12D': './assets/program-12d.jpg', 'TRK-PKG-13D': './assets/program-13d.jpg', 'TRK-PKG-14D': './assets/program-14d.png' };
+// 1000px webp: the 2048px originals (15 MB together) froze scrolling on phones
+const IMG = { 'TRK-PKG-10P': './assets/program-10p.webp', 'TRK-PKG-11D': './assets/program-11d.webp', 'TRK-PKG-12D': './assets/program-12d.webp', 'TRK-PKG-13D': './assets/program-13d.webp', 'TRK-PKG-14D': './assets/program-14d.webp' };
 PROGRAMS.forEach(p => { const n = NAMES[p.code]; p.name = n[0]; p.tagline = n[1]; p.img = IMG[p.code] || ''; p.poster = !!p.img; p.noPoster = !p.img; });
 const HERO = [['assets/hero-langkawi.webp', '50% 50%'], ['assets/hero-2.webp', '50% 55%'], ['assets/hero-3.webp', '50% 60%'], ['assets/hero-4.webp', '50% 55%'], ['assets/hero-5.webp', '50% 50%'], ['assets/hero-6.webp', '50% 55%'], ['assets/hero-7.webp', '58% 45%']];
 const BY = Object.fromEntries(PROGRAMS.map(p => [p.code, p]));
