@@ -328,7 +328,7 @@ button,select{font-family:inherit}
           </sc-if>
           <div style="display:flex;flex-direction:column;gap:6px">
             <span style="font-size:17px;font-weight:700">{{ e.title }}</span>
-            <button onClick="{{ e.open }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:#0072FF;font-size:14px;font-weight:600;cursor:pointer">{{ e.progLabel }}<span data-arrow="" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">arrow_back</span></button>
+<sc-if value="{{ e.hasLink }}" hint-placeholder-val="{{ true }}">            <button onClick="{{ e.open }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:#0072FF;font-size:14px;font-weight:600;cursor:pointer;text-align:start">{{ e.progLabel }}<span data-arrow="" style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">arrow_back</span></button></sc-if>
           </div>
         </div>
       </sc-for>
@@ -758,6 +758,7 @@ button,select{font-family:inherit}
                 </sc-if>
                 <p style="margin:0;font-size:16px;line-height:2;color:#2B3552;text-wrap:pretty">{{ it.note }}</p>
                 <sc-if value="{{ it.hasHours }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:flex-start;gap:6px;font-size:14px;line-height:1.7;color:#2B3552"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;line-height:1.3;color:#0072FF">schedule</span><span><strong style="font-weight:700">مواعيد الفتح:</strong> {{ it.hours }}</span></span></sc-if>
+                <sc-if value="{{ it.noHours }}" hint-placeholder-val="{{ false }}"><a href="{{ it.hoursSearch }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:flex-start;gap:6px;font-size:14px;line-height:1.7;color:#0060D6" style-hover="text-decoration:underline"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;line-height:1.3">schedule</span><span><strong style="font-weight:700;color:#2B3552">مواعيد الفتح:</strong> ابحث عن المكان على خرائط جوجل للتأكد من المواعيد</span></a></sc-if>
                 <sc-if value="{{ it.hasInfo }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:1.6;color:#5A6480"><span style="flex:none;font-family:'Material Symbols Rounded';font-size:19px;line-height:1;color:#0072FF">{{ it.infoIcon }}</span>{{ it.info }}</span></sc-if>
               </div>
             </sc-for>
@@ -766,7 +767,7 @@ button,select{font-family:inherit}
 
         <sc-if value="{{ g.has_plan }}" hint-placeholder-val="{{ false }}">
           <section style="display:flex;flex-direction:column;gap:14px">
-            <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700"><span style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;color:#0072FF">route</span>ترتيب المشاوير</h2>
+            <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700"><span style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;color:#0072FF">route</span>ترتيب المزارات</h2>
             <sc-if value="{{ g.hasDays }}" hint-placeholder-val="{{ false }}">
               <div role="tablist" aria-label="أيام الرحلة" style="display:flex;gap:8px;flex-wrap:wrap">
                 <sc-for list="{{ g.dayTabs }}" as="dt" hint-placeholder-count="2">
@@ -774,6 +775,7 @@ button,select{font-family:inherit}
                 </sc-for>
               </div>
             </sc-if>
+            <sc-if value="{{ g.hasDayTitle }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#0E1B3D"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#FF0000">smart_display</span>{{ g.dayTitle }}</span></sc-if>
             <div style="background:#F7F9FD;border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:0">
               <sc-for list="{{ g.plan }}" as="st" hint-placeholder-count="4">
                 <div style="display:flex;gap:14px;align-items:stretch">
@@ -854,14 +856,15 @@ button,select{font-family:inherit}
         <sc-if value="{{ g.has_episodes }}" hint-placeholder-val="{{ false }}">
           <section style="display:flex;flex-direction:column;gap:12px">
             <h2 style="margin:0;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700"><span style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;color:#FF0000">smart_display</span>حلقات {{ city.name }} على القناة</h2>
-            <!-- Same cover cards as «اكتشافات تلبو شو» on the home page -->
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+            <!-- Small episode cards: YouTube covers are low-res, so they stay at most 220px wide (sharp) -->
+            <div style="display:flex;flex-wrap:wrap;gap:14px">
               <sc-for list="{{ g.episodes }}" as="ep" hint-placeholder-count="2">
-                <a href="{{ ep.url }}" target="_blank" rel="noopener" style="position:relative;display:block;width:100%;min-width:0;color:inherit;border-radius:18px;overflow:hidden;aspect-ratio:16/8;background:#24467F;transition:transform .25s, box-shadow .25s" style-hover="transform:translateY(-3px);box-shadow:0 14px 30px rgba(14,27,61,.22)">
-                  <sc-if value="{{ ep.hasThumb }}" hint-placeholder-val="{{ false }}"><img src="{{ ep.thumb }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
-                  <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,27,61,0) 40%,rgba(14,27,61,.88) 100%)"></div>
-                  <div style="position:absolute;right:0;left:0;bottom:0;padding:14px 16px;color:#fff;pointer-events:none"><span style="display:block;font-size:16px;font-weight:700;line-height:1.45;text-wrap:pretty">{{ ep.title }}</span></div>
-                  <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.95);color:#0072FF;display:grid;place-items:center;pointer-events:none;box-shadow:0 6px 20px rgba(14,27,61,.2)"><span style="font-family:'Material Symbols Rounded';font-size:32px;line-height:1">play_arrow</span></span>
+                <a href="{{ ep.url }}" target="_blank" rel="noopener" style="width:calc(50% - 7px);max-width:180px;display:flex;flex-direction:column;gap:8px;min-width:0;color:#0E1B3D" style-hover="color:#0072FF">
+                  <span style="position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#24467F;box-shadow:0 4px 14px rgba(14,27,61,.12)">
+                    <sc-if value="{{ ep.hasThumb }}" hint-placeholder-val="{{ false }}"><img src="{{ ep.thumb }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+                    <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);color:#FF0000;display:grid;place-items:center;pointer-events:none;box-shadow:0 4px 12px rgba(14,27,61,.25)"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1">play_arrow</span></span>
+                  </span>
+                  <span style="font-size:13.5px;font-weight:600;line-height:1.55;text-wrap:pretty">{{ ep.title }}</span>
                 </a>
               </sc-for>
             </div>
@@ -1120,6 +1123,7 @@ const GUIDES = {
       ['الفِصال في السوق','الأسعار في سوق الحِرَف قابلة للنقاش بلطف، خصوصًا إن اشتريت أكثر من قطعة.']
     ],
     episodes: [
+      ['ملاكا ١: لماذا طمعت الدول في هذه الولاية الصغيرة؟', 'https://www.youtube.com/watch?v=zME4Vu7Lpac'],
       ['ملاكا ٢: مسجد كامبونج هولو وسوق الحِرَف وبيت مامي', 'https://www.youtube.com/watch?v=YAEqZ0wRf4c']
     ]
   }
@@ -1508,8 +1512,271 @@ GUIDES.melaka.article2 = [
 
 // صور الأماكن (Pexels) حسب المدينة ورقم المكان
 const PLACE_IMG = { 'melaka-2': 'assets/cities/place-melaka-2.webp', 'melaka-7': 'assets/cities/place-melaka-7.webp', 'cameron-1': 'assets/cities/place-cameron-1.webp', 'cameron-2': 'assets/cities/place-cameron-2.webp', 'cameron-4': 'assets/cities/place-cameron-4.webp', 'ipoh-2': 'assets/cities/place-ipoh-2.webp', 'ipoh-3': 'assets/cities/place-ipoh-3.webp', 'kelantan-1': 'assets/cities/place-kelantan-1.webp', 'kuala-lumpur-1': 'assets/cities/place-kuala-lumpur-1.webp', 'kuala-lumpur-2': 'assets/cities/place-kuala-lumpur-2.webp', 'kuala-lumpur-3': 'assets/cities/place-kuala-lumpur-3.webp', 'kuala-lumpur-4': 'assets/cities/place-kuala-lumpur-4.webp', 'malay-village-1': 'assets/cities/place-malay-village-1.webp', 'malay-village-3': 'assets/cities/place-malay-village-3.webp', 'malls-5': 'assets/cities/place-malls-5.webp', 'perlis-1': 'assets/cities/place-perlis-1.webp', 'port-dickson-1': 'assets/cities/place-port-dickson-1.webp', 'putrajaya-1': 'assets/cities/place-putrajaya-1.webp', 'putrajaya-4': 'assets/cities/place-putrajaya-4.webp', 'taman-negara-1': 'assets/cities/place-taman-negara-1.webp', 'taman-negara-3': 'assets/cities/place-taman-negara-3.webp', 'tioman-1': 'assets/cities/place-tioman-1.webp', 'tioman-3': 'assets/cities/place-tioman-3.webp', 'tioman-5': 'assets/cities/place-tioman-5.webp' };
+// Saved copy of the newest full episodes, shown until latest-episodes.php answers (or if it can't run)
+const LATEST_EPS = [
+  { id: 'YAEqZ0wRf4c', title: 'لماذا يقع الجميع في حب ميلاكا؟ جولة بين التاريخ والأسواق !' },
+  { id: 'zME4Vu7Lpac', title: 'ملاكا| لماذا ولاية صغيرة كهذه تطمع فيها دول كثيرة؟' },
+  { id: 'Kbm8K2vWge8', title: 'هل القرية الماليزية تصلح للسكن ؟ | الجزء الثاني' }
+];
 const BY_SLUG = Object.fromEntries(CITIES.map(c => [c.slug, c]));
 // Icon for a place's short note, shown as icon + text (a pill looked like a button).
+// ترتيب المزارات يومًا بيوم: كل حلقة = يوم كامل
+// ep = رقم الحلقة في مصفوفة episodes للمدينة (يبدأ من 0)، أو null إن لم يرتبط اليوم بحلقة
+const DAY_PLANS = {
+  'malay-village': [
+    { ep: 0, title: 'الطريق إلى القرية وبيوتها الخشبية', rows: [
+      ['الصباح', 'الانطلاق نهارًا على الطريق عبر الغابة، بين البيوت الريفية والبحيرات ثم الأشجار الكثيفة.'],
+      ['قبل الظهر', 'توقف عند نبع الماء الجبلي على الطريق حيث يملأ الناس الماء، ويُفضّل غليه قبل الشرب.'],
+      ['الظهر', 'غداء في مطعم يطل على حقول الأرز: رندانج ودجاج بالكاري وسمك مشوي على طريقة نجري سمبيلان.', 'meal'],
+      ['العصر', 'زيارة البيوت الخشبية التقليدية المرفوعة على أعمدة، والتعرف على حياة أهل القرية.'],
+      ['قبل الغروب', 'التجول بين أشجار الفواكه: المانجو والموز وجوز الهند والرامبوتان والجاك فروت.'],
+      ['الغروب', 'نظرة من بعيد على البيت المهجور الذي بدأت الغابة تغطيه، دون الدخول إليه.']
+    ] },
+    { ep: 1, title: 'الغابة تبتلع البيوت وجولة القرية', rows: [
+      ['الصباح', 'مشي في ممر الغابة القريب من القرية، مع الانتباه للقرود.'],
+      ['قبل الظهر', 'البيوت التي ابتلعتها الغابة، ومنها بيت لم يكتمل غطّته الأشجار في عام واحد، من الخارج فقط.'],
+      ['الظهر', 'غداء في أحد المطاعم المنزلية الصغيرة المطلة على حقول الأرز.', 'meal'],
+      ['العصر', 'جولة بالدراجة النارية نحو ربع ساعة بين مسجد القرية ومزارع المطاط ونخيل الزيت والمراعي.'],
+      ['قبل الغروب', 'زيارة بيت خشبي قديم لإحدى الجدات، ولاحظ فتحات التهوية الخشبية المائلة التي تصد المطر.'],
+      ['المساء', 'العودة قبل حلول الظلام، فطريق الغابة موحش ليلًا، ثم العشاء.', 'meal']
+    ] }
+  ],
+
+  'cameron': [
+    { ep: 0, title: 'مزارع الشاي والشلالات والفراولة', rows: [
+      ['الصباح', 'مزارع BOH للشاي باكرًا لتشاهد العمال وهم يقطفون الأوراق.'],
+      ['قبل الظهر', 'منطقة الشلالات على الطريق، ثم مزرعة كاميرون فالي للشاي وشاي بالحليب مع الإطلالة.'],
+      ['الظهر', 'غداء، ثم قطف الفراولة بنفسك في إحدى مزارع الفراولة.', 'meal'],
+      ['العصر', 'السوق الزراعي بزهوره وحيواناته الأليفة وببغاواته، وجرّب آيس كريم الفراولة.'],
+      ['قبل المغرب', 'فترة راحة في الفندق والتدفئة.', 'rest'],
+      ['المساء', 'سنترم بأضوائه: بطاطا مشوية وذرة بيضاء، ثم العشاء.', 'meal']
+    ] },
+    { ep: 1, title: 'صباح السحاب وعالم العجائب', rows: [
+      ['الصباح', 'فطور في الشقة الفندقية، ثم تمشية مبكرة لتصوير السحاب فوق الجبال بعد مطر الليل.'],
+      ['قبل الظهر', 'النزول بين مدرجات مزرعة كاميرون فالي للشاي مشيًا على السلالم بنحو 4 رينجت، أو بالعربة بـ20 رينجت للكبير و12 للطفل.'],
+      ['الظهر', 'غداء في أحد مطاعم سنترم: سمك مقلي وتوم يام وباكسو ودجاج مقلي.', 'meal'],
+      ['العصر', 'جولة حول الفندق ذي التصميم الخيالي الذي يشبه عالم أليس في بلاد العجائب، ممتعة للأطفال.'],
+      ['قبل المغرب', 'فترة راحة في الفندق، والبس ملابس ثقيلة قبل الخروج.', 'rest'],
+      ['المساء', 'عشاء ستيمبوت تطبخ فيه أكلك بنفسك مع الجو البارد.', 'meal']
+    ] },
+    { ep: 2, title: 'السوق الليلي وفواكه الجبل', rows: [
+      ['الصباح', 'تمشية صباحية هادئة بين الخضرة، فجو كاميرون في الصباح بارد ولطيف.'],
+      ['الظهر', 'غداء وراحة في الفندق استعدادًا للسهرة.', 'meal'],
+      ['العصر', 'فترة راحة، وجهّز ملابس ثقيلة لأن الليل بارد جدًا.', 'rest'],
+      ['المساء', 'السوق الليلي يومي الجمعة والسبت: عسل الغابات بشمعه، والفراولة الطازجة والمجففة، وخضار الجبل بأسعار أقل.'],
+      ['بعدها', 'تذوّق الذرة البيضاء والبطاطا والجوافة الوردية والفاكهة الغريبة، وتعشَّ من أكشاك السوق.', 'meal']
+    ] }
+  ],
+
+  'kelantan': [
+    { ep: 0, title: 'سوق النساء والمساجد العتيقة وشارع الفن', rows: [
+      ['الصباح', 'الوصول بقطار النوم من كوالالمبور، ثم بازار ستي خديجة وقسمه القديم لتذوق الأرز والحلويات.'],
+      ['قبل الظهر', 'ورشة الباتيك لمشاهدة تثبيت الألوان على القماش، ثم المسجد المحمدي وساحته وساحة قصر السلطان.'],
+      ['الظهر', 'غداء في مطعم شعبي على الطريقة الكلنتنية: الأطباق في المنتصف والأرز لكل واحد.', 'meal'],
+      ['العصر', 'مسجد كامبونج لاوت الخشبي على ضفة نهر كلنتن، المبني دون مسمار واحد.'],
+      ['قبل الغروب', 'شارع الفن وجدارياته عن هوية كلنتن وعن فلسطين.'],
+      ['المساء', 'الشاطئ وقت الغروب وشواء العشاء على البحر، والمبيت في الأكواخ القريبة.', 'meal']
+    ] },
+    { ep: 1, title: 'أهل القرآن ونكهات كلنتن', rows: [
+      ['الصباح', 'تمشية في ريف إحدى مدارس تحفيظ القرآن، حيث يبدأ اليوم بالفجر والأذكار ثم حلقات القرآن.'],
+      ['قبل الظهر', 'الفطور الكلنتني: أرز مع دجاج أو لحم مقلي وخضار.', 'meal'],
+      ['الظهر', 'زيارة معهد يجمع العلوم الشرعية والدنيوية، ثم غداء الناسي كرابو مع الشاي بالحليب.', 'meal'],
+      ['العصر', 'استراحة في مقهى ناسك، وجرّب الفرابتشينو بالكراميل.'],
+      ['قبل الغروب', 'فترة راحة في الفندق، ولاحظ في الطريق إشارات المرور التي تعرض الأذكار بدل الأرقام.', 'rest'],
+      ['المساء', 'عشاء على الشاطئ مع نسمات البحر.', 'meal']
+    ] },
+    { ep: 2, title: 'سوق الجمعة وتذوّق الغريب', rows: [
+      ['الصباح', 'ميدان العلم صباح الجمعة بعد صلاة الفجر: بسطات التجار ومجالس العلم، والعسل الماليزي.'],
+      ['قبل الظهر', 'فطور روتي تيتب بالبيض والعسل في أحد المطاعم الشعبية القريبة.', 'meal'],
+      ['الظهر', 'بازار ستي خديجة لشراء السناكس: التمر الهندي بالسكر والشطة، وحلويات الباندان وجوز الهند، واللحم المجفف.'],
+      ['العصر', 'محل مولانا للعبايات والعطور وسجاد الصلاة والهدايا.'],
+      ['قبل الغروب', 'فترة راحة في الفندق.', 'rest'],
+      ['المساء', 'الشاطئ وقت الغروب، وتذوّق ما اشتريته من السوق مع العشاء.', 'meal']
+    ] }
+  ],
+
+  'perlis': [
+    { ep: 0, title: 'تاريخ برليس ومزرعة الفواكه', rows: [
+      ['الصباح', 'الوصول بالقطار من كوالالمبور في نحو خمس ساعات.'],
+      ['قبل الظهر', 'المتحف والكهف: تاريخ الولاية، وقبر أحد سلاطين قدح القدامى، والكهف داخل أسوار الحصن القديم.'],
+      ['الظهر', 'غداء في مطعم شاورما فلسطين على الطريقة الغزاوية.', 'meal'],
+      ['العصر', 'مزرعة الفواكه: ليمون الأصابع وصوب التين والتوت البري، وآيس كريم الزبادي ومكعباته.'],
+      ['قبل الغروب', 'حقول الأرز ومشاهدها البانورامية من المرتفعات.'],
+      ['المساء', 'عودة إلى الفندق والعشاء.', 'meal']
+    ] },
+    { ep: 1, title: 'قرية الألوان والمساجد الثلاثة', rows: [
+      ['الصباح', 'مسجد توانكو سيد بترا جمال الدين بقبابه المميزة والمشهد المفتوح أمامه.'],
+      ['قبل الظهر', 'قرية الألوان: التجول بالسكوتر بين القرى السبع، وعبور الجسر، ومشاهدة الزينة المعاد تدويرها.'],
+      ['الظهر', 'غداء وراحة.', 'meal'],
+      ['العصر', 'مسجد علوي في كانجار، وأسماء المتبرعين المنقوشة على جدرانه.'],
+      ['الغروب', 'مسجد الحسين القائم فوق البحر في كوالا برليس، شاهده من الشاطئ ثم صلِّ المغرب فيه.'],
+      ['المساء', 'العشاء، ومن ميناء كوالا برليس المجاور تنطلق العبّارة إلى لنكاوي لمن يكمل رحلته.', 'meal']
+    ] }
+  ],
+
+  'putrajaya': [
+    { ep: 0, title: 'الجناح المغربي والحديقة النباتية', rows: [
+      ['الظهر', 'مسجد بوترا ومبنى رئاسة الوزراء، وصلاة الظهر في المسجد.'],
+      ['بعدها', 'فترة راحة في الفندق وقت الحر.', 'rest'],
+      ['الرابعة والنصف', 'الجناح المغربي قبل أن يغلق الساعة 5، وتذكرة المعرض نحو 3 رينجت.'],
+      ['العصر', 'استراحة في الكوفي شوب المكيف بجوار الجناح.', 'meal'],
+      ['قبل الغروب', 'تمشية في الحدائق على البحيرة، أو قارب بالبدال (15 رينجت في الأيام العادية و25 في العطلات).'],
+      ['المساء', 'عشاء في مطعم السمك على حافة البحيرة، ويفتح من السادسة مساءً.', 'meal']
+    ] },
+    { ep: 1, title: 'يوم على طريقة سكان بوتراجايا', rows: [
+      ['الصباح', 'جولة بالدراجة على مسار الدراجات من مسجد بوترا باتجاه ألاماندا، واستئجار الدراجة هو الشيء الوحيد المدفوع.'],
+      ['قبل الظهر', 'مسجد توانكو ميزان زين العابدين (المسجد الحديدي).'],
+      ['الظهر', 'غداء في أحد المطاعم العربية قرب ألاماندا مول، ثم تسوق خفيف فيه.', 'meal'],
+      ['العصر', 'فترة راحة في الفندق.', 'rest'],
+      ['قبل الغروب', 'إحدى الحدائق المجانية بملاعبها وألعاب الأطفال، مثل الحديقة النباتية أو الحديقة القريبة من المسجد الوردي.'],
+      ['المساء', 'منطقة الحي الثامن حيث يركب الناس الدراجات ليلًا، ثم كنافة بلقيس.', 'meal']
+    ] }
+  ],
+
+  'port-dickson': [
+    { ep: 0, title: 'يوم على شاطئ المياه الصافية', rows: [
+      ['الصباح', 'الوصول باكرًا وقت الشروق، وشاي على الشاطئ مع صوت الموج.'],
+      ['قبل الظهر', 'السباحة والغطس السطحي في المياه الصافية، ومطاردة السرطانات الصغيرة على الرمال.'],
+      ['الظهر', 'غداء من مطاعم الشاطئ، وجوز الهند الأخضر لإرواء العطش.', 'meal'],
+      ['بعد الظهر', 'فترة راحة في الظل أو في الاستراحة القريبة وقت الحر.', 'rest'],
+      ['العصر', 'الأنشطة المائية: جت سكي وقارب الموزة وجولة بالقارب، والأسعار بين 150 و500 رينجت.'],
+      ['الغروب', 'غروب الشمس في البحر على الساحل الغربي.'],
+      ['المساء', 'لمن يحب المبيت: التخييم على الشاطئ على صوت البحر.']
+    ] }
+  ],
+
+  'malls': [
+    { ep: 0, title: 'يوم كامل في أضخم مول في ماليزيا', rows: [
+      ['قبل الظهر', 'التسوق في الطابقين G و1: موجي وتويز آر أص وبراندز أوتلت ومحلات الأطفال.'],
+      ['الظهر', 'غداء في مطاعم الطابق LG، مثل سيول جاردن للقدر الساخن أو كيني روجرز.', 'meal'],
+      ['بعد الظهر', 'صلاة الظهر في أحد المصليات الثلاثة، ثم IOI City Farm أو ملعب الأطفال.'],
+      ['العصر', 'التزلج على الجليد أو البولينج، والبولينج أرخص قبل الخامسة.'],
+      ['الغروب', 'الحديقة والمقاهي خارج المول بعد الخامسة حين يلطف الجو.'],
+      ['المساء', 'عشاء في الطابق العلوي مع الإطلالة، واحفظ رقم البوابة قبل طلب جراب.', 'meal']
+    ] },
+    { ep: 1, title: 'لالابورت: من سجن قديم إلى مول ياباني', rows: [
+      ['قبل الظهر', 'بقايا بوابة السجن البريطاني القديم، ثم متجر ميتروجايا ومحلات الطابق الأرضي.'],
+      ['الظهر', 'غداء في القسم الحلال من ساحة الطعام في LG يمين جايا جروسر، والمصلى في الطابق نفسه.', 'meal'],
+      ['العصر', 'هدايا وألعاب: ذا جرين بارتي وتوي وورلد، ثم نيتوري في الطابق الثالث.'],
+      ['قبل الغروب', 'استراحة كيك وقهوة في كافيه دوم.', 'meal'],
+      ['المساء', 'السلالم المضيئة ليلًا عند مدخل المول، والمول متصل مباشرة بمحطة القطار.']
+    ] },
+    { ep: 2, title: 'مول GM كلانج للجملة', rows: [
+      ['قبل الظهر', 'المبنى A الطابق الأول: عبايات وملابس بأسعار الجملة، كأن تشتري 3 قطع بـ100 رينجت.'],
+      ['الظهر', 'الطابق الثاني: الحجاب بالمتر والملابس الملايوية وشنط المدارس، ثم الصلاة في المصلى.'],
+      ['بعد الظهر', 'غداء من الأكشاك المحلية مثل الباكسو ونودلز الأرز.', 'meal'],
+      ['العصر', 'المبنى B: مفروشات وأدوات منزلية، ومتجر فيلوسيتي للتخييم، ومستر DIY.'],
+      ['قبل المغرب', 'هدايا السلال وعلب البسكويت الماليزي، وخبز روتي بوي عند المدخل قبل المغادرة.', 'meal']
+    ] },
+    { ep: 3, title: 'مول KWC والهدايا', rows: [
+      ['قبل الظهر', 'الطابقان الأول والثاني: أزياء ماليزية وإندونيسية وعبايات وجينز بأسعار معروضة دون إلحاح من الباعة.'],
+      ['الظهر', 'المحلات العربية في الطابق الثاني للتمور والعسل والبخور، والمقاسات الكبيرة في سوبر زون.'],
+      ['بعد الظهر', 'غداء في مطاعم الطابق السابع، وبجوارها محل كبير للبخور والعطور العربية.', 'meal'],
+      ['العصر', 'الطابق الخامس للإكسسوارات ومستلزمات الحج والعمرة، والسادس لعربات الأطفال والألعاب.'],
+      ['قبل المغرب', 'محل العطور والفضة التركية والمسابح داخل لولو هايبر ماركت القريب، وانتبه للمطر عند طلب جراب.']
+    ] }
+    // الحلقة 4 «كوالالمبور في 48 ساعة» لم تُفرد بيوم هنا لأنها يوم كوالالمبور الأول (سوريا KLCC والسوق المركزي)
+  ],
+
+  'johor': [
+    { ep: 0, title: 'جوهور بارو: المسجد والحديقة ودانجا باي', rows: [
+      ['الصباح', 'فطور في شارع المطاعم في نوسا، ويُنصح بالمعجنات في مخبز SDS.', 'meal'],
+      ['قبل الظهر', 'مسجد السلطان أبو بكر الذي تجاوز عمره 100 عام، وبوابة قصر السلطان للتصوير.'],
+      ['الظهر', 'حديقة حيوان جوهور المقابلة للمسجد، والتذكرة نحو 30 رينجت لغير الماليزيين.'],
+      ['بعد الظهر', 'غداء ثم فترة راحة وقت الحر.', 'meal'],
+      ['قبل الغروب', 'دانجا باي: ممشى على البحر ومرسى يخوت وألعاب أطفال وجوز هند طازج، والسباحة ممنوعة لخطر التيار.'],
+      ['المساء', 'النصب التذكاري بالهلال والنجمة وحدائقه حين تشتد الإضاءة ليلًا، ثم العشاء.', 'meal']
+    ] },
+    { ep: 1, title: 'عطلة نهاية الأسبوع على طريقة الطلاب', rows: [
+      ['الصباح', 'فورست سيتي: مسابح وزلاجات مائية مجانية، والشاطئ المقابل لسنغافورة.'],
+      ['قبل الظهر', 'أنشطة الشاطئ: الكاياك وقارب الموزة والدراجات المؤجرة، ومتاهة الأشجار للتصوير.'],
+      ['الظهر', 'غداء في أحد المقاهي الحلال في فورست سيتي.', 'meal'],
+      ['العصر', 'فترة راحة، أو تمشية للتصوير حول بحيرات ملعب الجولف القريب.', 'rest'],
+      ['قبل الغروب', 'مبنى البرلمان وممشى النهر، وجلسة مع الشاي على العشب.'],
+      ['المساء', 'بوتري هاربر: النافورة الراقصة الملونة وجولة بالقارب، ثم العشاء.', 'meal']
+    ] },
+    { ep: 2, title: 'جولة في جامعة UTM', rows: [
+      ['الصباح', 'منطقة UTM: الحافلات المجانية من محطة سنتر بوينت إلى أنحاء الحرم.'],
+      ['قبل الظهر', 'المسجد الجامع الذي يتسع لنحو 10 آلاف مصلٍّ، والمكتبة القديمة بجواره ومتحف المطابع فيها.'],
+      ['الظهر', 'صلاة الظهر، ثم غداء في ساحة طعام أركد ميرانتي بجوار المسجد.', 'meal'],
+      ['العصر', 'الملعب والمسبح الأولمبي والصالات الرياضية، ومضرب الجولف القريب (100 كرة بـ15 رينجت).'],
+      ['قبل الغروب', 'فترة راحة.', 'rest'],
+      ['المساء', 'حي تامان يونيفرستي: مطاعم وبقالات عربية، وإيون وإيكو شوب للمشتريات.', 'meal']
+    ] }
+  ],
+
+  'kuala-lumpur': [
+    { ep: 0, title: 'البرجان والسوق المركزي', rows: [
+      ['الصباح', 'حديقة KLCC والصور مع البرجين من الجسر بعدسة 0.5، ومسجد الشاكرين داخل الحديقة.'],
+      ['قبل الظهر', 'جسر برجي بتروناس على ارتفاع 170 مترًا، والجولة بين 45 و60 دقيقة.'],
+      ['الظهر', 'غداء في سوريا KLCC، وتجنّب زحمة المول بين 12 و2 ظهرًا.', 'meal'],
+      ['العصر', 'صلاة الظهر في مصلى إيمرسيفاي ثم عروضه البصرية بزاوية 360 درجة.'],
+      ['قبل الغروب', 'السوق المركزي للهدايا والباتيك والحِرَف، ثم الشارع المسقوف خارجه.'],
+      ['المساء', 'المسجد الوطني، ثم عشاء في بوكيت بينتانج.', 'meal']
+    ] },
+    { ep: 1, title: 'شلالات الغابة والشواء', rows: [
+      ['الصباح', 'الانطلاق مع أذكار الصباح على طريق يمر بالقرى الماليزية، ثم فطور ماليزي عند المدخل.', 'meal'],
+      ['قبل الظهر', 'استئجار كوخ مكيف، والأنشطة البدنية خلف المصلى مثل تسلق الحبل.'],
+      ['الظهر', 'صلاة الظهر في المصلى، ثم غداء مشويات وشاي عدني.', 'meal'],
+      ['العصر', 'الجلوس في ماء الشلالات البارد، والأسماك الصغيرة تنظف القدمين.'],
+      ['قبل الغروب', 'تمشية بين أشجار البامبو، ثم تبديل الملابس في دورات المياه النظيفة.'],
+      ['المساء', 'العودة إلى المدينة والراحة.', 'rest']
+    ] },
+    { ep: 3, title: 'برجر سايبرجايا وأمسية رمضانية', rows: [
+      ['قبل الظهر', 'صباح هادئ في الفندق.', 'rest'],
+      ['الظهر', 'غداء برجر في سايبرجايا: ديدوز العربي الأرخص والأطيب عندنا، أو KGB الأفضل قيمة.', 'meal'],
+      ['العصر', 'لالابورت في بوكيت بينتانج، وتفاصيله في دليل المولات.'],
+      ['قبل الغروب', 'عشاء مبكر في برجر أون 16 خلف تايمز سكوير، لمن يفضّل البرجر الأكبر حجمًا.', 'meal'],
+      ['المساء', 'في رمضان: التراويح في المسجد الوطني، عشرون ركعة بجزء، مع ضيافة بعد الركعات الثماني الأولى.']
+    ] }
+    // الحلقة 2 «المسجد الوطني في التراويح» دُمجت أمسيةً في اليوم الثالث بدل يوم مستقل
+  ],
+
+  'ipoh': [
+    { ep: 0, title: 'بحيرة المرآة وجبل لانج وقلعة كيليز', rows: [
+      ['الصباح', 'بحيرة المرآة وجولة بالقارب بين الصخور الكلسية، فجمالها لا يظهر إلا من الماء.'],
+      ['قبل الظهر', 'رحلة بالقارب إلى حديقة جبل لانج وبيوتها الخشبية وبرج التصوير، واحفظ أكلك من القرود.'],
+      ['الظهر', 'غداء الأرز بصلصة الكاري الهندي في المطعم الشهير، ثم الشندول.', 'meal'],
+      ['العصر', 'قلعة كيليز وقصتها التي توقفت مع الإنفلونزا الإسبانية عام 1918.'],
+      ['قبل الغروب', 'فترة راحة في الفندق.', 'rest'],
+      ['المساء', 'تمشية بين المباني ذات الطراز البريطاني القديم، ثم العشاء.', 'meal']
+    ] }
+  ],
+
+  'taman-negara': [
+    { ep: 0, title: 'يوم في غابة عمرها 130 مليون سنة', rows: [
+      ['الصباح', 'الدخول إلى الغابة بالقارب عبر النهر، واحمل ملابس بديلة للمطر والماء البارد.'],
+      ['قبل الظهر', 'الشجرة العملاقة التي يقترب ارتفاعها من 100 متر، ثم محاولة إطعام السمك في موطنه.'],
+      ['الظهر', 'استراحة في الأكواخ الخشبية على نهر الشاي بمياهه الحمراء.', 'rest'],
+      ['العصر', 'مسار الشلالات مشيًا 15 إلى 20 دقيقة، مع الابتعاد عن الطين الأصفر الزلق.'],
+      ['قبل الغروب', 'السباحة في الشاطئ النهري الهادئ بدل الشلال لخطر التيار.'],
+      ['المساء', 'العودة بالقارب إلى الفندق والعشاء.', 'meal']
+    ] }
+  ],
+
+  'tioman': [
+    { ep: 1, title: 'الطريق إلى الجزيرة والكاياك', rows: [
+      ['الصباح', 'الطريق إلى ميناء ميرسينج نحو 4 ساعات بالسيارة أو بالحافلة من محطة TBS.'],
+      ['قبل الظهر', 'العبّارة من ميرسينج ساعتين بين الأمواج والمياه الفيروزية.'],
+      ['الظهر', 'طريق الغابة بالدفع الرباعي إلى المنتجع، ثم غداء ماليزي.', 'meal'],
+      ['العصر', 'الكاياك على امتداد الشاطئ.'],
+      ['قبل الغروب', 'تمشية بين البيوت الخشبية المرفوعة على أعمدة.'],
+      ['المساء', 'جلسة على الشاطئ في العتمة مع صوت الموج، ثم العشاء.', 'meal']
+    ] },
+    { ep: 0, title: 'الغطس السطحي وجولة الجزيرة', rows: [
+      ['الصباح', 'فطور في المنتجع، ثم رحلة الغطس السطحي بالقارب إلى عدة مواقع، وخذ معك خبز التوست لإطعام السمك.', 'meal'],
+      ['قبل الظهر', 'الشاطئ ذو الرمال البيضاء والمياه الكريستالية.'],
+      ['الظهر', 'غداء في المنتجع وراحة.', 'meal'],
+      ['العصر', 'استئجار سكوتر بنحو 30 رينجت للساعة والتجول بين الغابة والقرية ومسجدها ومدرستها.'],
+      ['الغروب', 'القرية وقت الغروب.'],
+      ['المساء', 'عشاء مشويات على الطريقة الماليزية مع البطيخ، وفي صباح المغادرة فطور من الروتي.', 'meal']
+    ] }
+  ]
+};
+// Attach: each day shows the matching episode title above its timeline
+Object.entries(DAY_PLANS).forEach(([slug, days]) => { const g = GUIDES[slug]; if (!g) return;
+  g.dayPlans = days.map(d => ({ rows: d.rows, title: (d.ep != null && (g.episodes || [])[d.ep]) ? g.episodes[d.ep][0] : d.title })); });
+
 // Opening hours per place, keyed `city-slug|place name` (researched Dec 2026; places with no fixed hours are left out).
 const HOURS = {
   'kuala-lumpur|حديقة KLCC': 'يوميًا 7 ص – 10 م · الدخول مجاني',
@@ -1549,6 +1816,20 @@ const HOURS = {
   'ipoh|حديقة جبل لانج': 'يوميًا نحو 8:30 ص – 6 م',
   'ipoh|قلعة كيليز': 'يوميًا 9:30 ص – 10 م (آخر دخول 9:30 م)',
 };
+// Open-air places with no opening hours (beaches, trails, sea activities): no hours line at all.
+// Any other place without HOURS gets a "search it on Google Maps" link instead.
+const OPEN_AIR = new Set([
+  'melaka|بوابة أ فاموسا (A Famosa)', 'melaka|تلة وكنيسة سانت بول', 'melaka|التمشية الليلية',
+  'malay-village|الطريق عبر الغابة', 'malay-village|البيوت الخشبية التقليدية', 'malay-village|أشجار الفواكه', 'malay-village|البيوت التي ابتلعتها الغابة',
+  'cameron|منطقة الشلالات',
+  'kelantan|مدارس تحفيظ القرآن', 'kelantan|الشاطئ وقت الغروب',
+  'taman-negara|الرحلة بالقارب', 'taman-negara|الشجرة العملاقة', 'taman-negara|نهر الشاي', 'taman-negara|مسار الشلالات', 'taman-negara|الشاطئ النهري',
+  'tioman|طريق الغابة بالدفع الرباعي', 'tioman|الغطس السطحي', 'tioman|الكاياك', 'tioman|القرية وقت الغروب',
+  'perlis|قرية الألوان', 'perlis|حقول الأرز',
+  'putrajaya|الحدائق والبحيرة',
+  'port-dickson|الشاطئ', 'port-dickson|الأنشطة المائية', 'port-dickson|التخييم على الشاطئ',
+  'johor|بوتري هاربر', 'johor|شارع المطاعم في نوسا', 'johor|منطقة UTM',
+]);
 const infoIcon = t => typeof t !== 'string' ? '' :
   /رينجت|دولار/.test(t) ? 'payments' :
   /صباح|مساء|غروب|بعد|الساعة|الجمعة|نهار|ليل|وقت|دقيقة|يغلق|يومًا/.test(t) ? 'schedule' :
@@ -1649,6 +1930,10 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     this.loadPlaylists();
+    // Newest channel episodes, refreshed on the server from YouTube (falls back to LATEST_EPS if unavailable)
+    fetch('./latest-episodes.php', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject())
+      .then(list => Array.isArray(list) && list.length && list.every(x => x && /^[\w-]{11}$/.test(x.id)) && this.setState({ latestEps: list.slice(0, 3) }))
+      .catch(() => {});
     try { this.applyUrl(); } catch (e) {}
     this.onPop = () => { try { this.applyUrl(); window.scrollTo(0, 0); } catch (e) {} };
     window.addEventListener('popstate', this.onPop);
@@ -1768,12 +2053,16 @@ class Component extends DCLogic {
   guideVals(c) {
     const g = GUIDES[c.slug] || {};
     // place images: x[3] = image set in the guide, else the Pexels one from PLACE_IMG; x[4] sets the caption credit.
-    const lst = (a, sec) => (a || []).filter(x => x && x[0]).map((x, i, arr) => { const stock = sec === 'place' && !x[3] ? PLACE_IMG[`${c.slug}-${i + 1}`] || '' : ''; const img = x[3] || stock; const credit = typeof x[4] === 'string' ? x[4] : stock ? 'Pexels' : ''; return { img, hasImg: !!img, credit, hasCredit: !!credit, infoIcon: infoIcon(x[2]), hours: sec === 'place' ? HOURS[`${c.slug}|${x[0]}`] || '' : '', hasHours: sec === 'place' && !!HOURS[`${c.slug}|${x[0]}`], n: i + 1, key: `${sec}-${c.slug}-${i + 1}`, name: x[0], note: x[1] || '', info: x[2] || '', hasInfo: !!x[2], dot: x[2] === 'meal' ? '#F08A00' : x[2] === 'rest' ? '#22B5D8' : '#0072FF', isBreak: x[2] === 'meal' || x[2] === 'rest', breakIcon: x[2] === 'meal' ? 'restaurant' : 'bed', breakLabel: x[2] === 'meal' ? 'وجبة' : 'راحة', line: i < arr.length - 1 ? 1 : 0 }; });
-    // plan2 = second day; tabs appear only when a city has it
-    const hasDays = !!(g.plan2 && g.plan2.length);
-    const day = hasDays && this.state.planDay === 2 ? 2 : 1;
-    const plan = lst(day === 2 ? g.plan2 : g.plan, day === 2 ? 'plan2' : 'plan');
-    const dayTabs = [[1, 'اليوم الأول'], [2, 'اليوم الثاني']].map(([n, label]) => { const on = n === day; return { label, on: on ? 'true' : 'false', bg: on ? '#0072FF' : '#fff', fg: on ? '#fff' : '#0E1B3D', bd: on ? '#0072FF' : '#D5DEEC', pick: () => this.setState({ planDay: n }) }; });
+    const lst = (a, sec) => (a || []).filter(x => x && x[0]).map((x, i, arr) => { const stock = sec === 'place' && !x[3] ? PLACE_IMG[`${c.slug}-${i + 1}`] || '' : ''; const img = x[3] || stock; const credit = typeof x[4] === 'string' ? x[4] : stock ? 'Pexels' : ''; return { img, hasImg: !!img, credit, hasCredit: !!credit, infoIcon: infoIcon(x[2]), hours: sec === 'place' ? HOURS[`${c.slug}|${x[0]}`] || '' : '', hasHours: sec === 'place' && !!HOURS[`${c.slug}|${x[0]}`], noHours: sec === 'place' && !HOURS[`${c.slug}|${x[0]}`] && !OPEN_AIR.has(`${c.slug}|${x[0]}`), hoursSearch: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[0] + ' ' + c.name + ' ماليزيا')}`, n: i + 1, key: `${sec}-${c.slug}-${i + 1}`, name: x[0], note: x[1] || '', info: x[2] || '', hasInfo: !!x[2], dot: x[2] === 'meal' ? '#F08A00' : x[2] === 'rest' ? '#22B5D8' : '#0072FF', isBreak: x[2] === 'meal' || x[2] === 'rest', breakIcon: x[2] === 'meal' ? 'restaurant' : 'bed', breakLabel: x[2] === 'meal' ? 'وجبة' : 'راحة', line: i < arr.length - 1 ? 1 : 0 }; });
+    // One day per episode: g.dayPlans = [{ title, rows }], else plan / plan2. Tabs appear when there is more than one day.
+    const dayList = (g.dayPlans && g.dayPlans.length ? g.dayPlans : [g.plan, g.plan2].filter(x => x && x.length).map((rows, i) => ({ rows, title: ((g.episodes || [])[i] || [])[0] || '' })));
+    const hasDays = dayList.length > 1;
+    const day = Math.min(Math.max(this.state.planDay || 1, 1), dayList.length || 1);
+    const cur = dayList[day - 1] || { rows: [], title: '' };
+    const plan = lst(cur.rows, day === 1 ? 'plan' : `plan${day}`);
+    const DAY_NAMES = ['اليوم الأول', 'اليوم الثاني', 'اليوم الثالث', 'اليوم الرابع', 'اليوم الخامس', 'اليوم السادس'];
+    const hasDayTitle = hasDays && !!cur.title, dayTitle = cur.title ? `حلقة: ${cur.title}` : '';
+    const dayTabs = dayList.map((_, i) => [i + 1, DAY_NAMES[i] || `اليوم ${i + 1}`]).map(([n, label]) => { const on = n === day; return { label, on: on ? 'true' : 'false', bg: on ? '#0072FF' : '#fff', fg: on ? '#fff' : '#0E1B3D', bd: on ? '#0072FF' : '#D5DEEC', pick: () => this.setState({ planDay: n }) }; });
     const stayAll = (g.stay || []).filter(x => x && x[0]).map((x, i) => { const o = (x[2] && typeof x[2] === 'object') ? x[2] : {}; return { key: `stay-${c.slug}-${i + 1}`, name: x[0], note: x[1] || '', sponsor: !!o.sponsor, img: o.img || '', site: o.site || '', hasSite: !!o.site, perks: (o.perks || []).map(t => ({ t })), map: o.map || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x[0] + ' ' + c.name)}`, ask: this.wa(`مرحبًا، أرغب في الاستفسار عن الإقامة في ${x[0]}\nمن دليل: ${c.name}`) }; });
     const places = lst(g.places, 'place'), stay = lst(g.stay), food = lst(g.food), tips = lst(g.tips);
     const video = this.yt(g.video);
@@ -1785,7 +2074,7 @@ class Component extends DCLogic {
       intro: g.intro || `دليل شامل لـ${c.name} من تجربتنا في التصوير: الأماكن، والتنقل، والسكن، والأكل.`,
       empty: !g.intro && !places.length,
       facts: [['wb_sunny', 'أفضل وقت للزيارة', g.best], ['schedule', 'كم يومًا تكفي', g.days], ['directions_car', 'كيف تصل', g.getThere]].map(([icon, label, v]) => ({ icon, label, value: v || dash })),
-      places, stay, food, tips, video, plan, has_plan: !!plan.length, hasDays, dayTabs,
+      places, stay, food, tips, video, plan, has_plan: !!plan.length, hasDays, dayTabs, hasDayTitle, dayTitle,
       article: (g.article || []).map(t => ({ t })), has_article: !!(g.article && g.article.length), articleTitle: `حكاية ${c.name}`,
       article2: (g.article2 || []).map(t => ({ t })), has_article2: !!(g.article2 && g.article2.length), article2Title: g.article2Title || '',
       episodes: eps, has_episodes: !!eps.length,
@@ -1862,19 +2151,12 @@ class Component extends DCLogic {
 
       filters: FILTERS.map(([k, label]) => Object.assign({ label, pick: () => this.setState({ filter: k }) }, s.filter === k ? ON : OFF)),
       programs: PROGRAMS.filter(ff[2]).map(p => this.card(p)),
-      episodes: [
-        { id: 'ep-langkawi', n: 1, title: 'حلقة لنكاوي', prog: 'TRK-PKG-7D' },
-        { id: 'ep-cameron', n: 2, title: 'حلقة مرتفعات كاميرون', prog: 'TRK-PKG-10P' },
-        { id: 'ep-genting', n: 3, title: 'حلقة مرتفعات جنتنج', prog: 'TRK-PKG-9D' }
-      ].map(e => {
-        const url = (this.lp('ep' + e.n + 'Url') || '').trim();
-        const m = url.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
-        const vid = m && m[1];
-        const lm = !vid && url.match(/[?&]list=([\w-]+)/); const list = lm && lm[1];
-        const thumb = vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : list ? ((this.state.pl || {})[list] || '') : '';
-        return { id: e.id, title: this.lp('ep' + e.n + 'Title') || e.title, hasVideo: !!(vid || list), noVideo: !(vid || list), isList: !!list, hasThumb: !!thumb,
-          url: vid ? `https://www.youtube.com/watch?v=${vid}` : list ? `https://www.youtube.com/playlist?list=${list}` : '', thumb,
-          progLabel: `برنامجها: ${BY[e.prog].name} · ${BY[e.prog].daysLabel}`, open: () => this.go('program', { progId: e.prog }) };
+      // Latest 3 full episodes: live list from latest-episodes.php, else the saved list. Each links to its city guide when it has one.
+      episodes: (s.latestEps || LATEST_EPS).map(e => {
+        const city = CITIES.find(c => ((GUIDES[c.slug] || {}).episodes || []).some(([, u]) => String(u).includes(e.id)));
+        return { id: 'ep-' + e.id, title: e.title, hasVideo: true, noVideo: false, isList: false, hasThumb: true,
+          url: `https://www.youtube.com/watch?v=${e.id}`, thumb: `https://i.ytimg.com/vi/${e.id}/hqdefault.jpg`,
+          hasLink: !!city, progLabel: city ? `دليل ${city.name}: الأماكن والمواعيد وترتيب المزارات` : '', open: () => city && this.go('city', { city: city.slug, adBar: true }) };
       }),
 
       prog: Object.assign({}, this.card(prog), { route: prog.routeChips }),
