@@ -8,12 +8,12 @@ date_default_timezone_set('Asia/Kuala_Lumpur');
 mb_internal_encoding('UTF-8');
 
 $slots = [
-    'sat1' => 'Sabtu 12/12, 7:00-8:00 malam | السبت 12 ديسمبر، 7-8 مساءً',
-    'sat2' => 'Sabtu 12/12, 8:00-9:00 malam | السبت 12 ديسمبر، 8-9 مساءً',
-    'sat3' => 'Sabtu 12/12, 9:00-10:00 malam | السبت 12 ديسمبر، 9-10 مساءً',
-    'sun1' => 'Ahad 13/12, 7:00-8:00 malam | الأحد 13 ديسمبر، 7-8 مساءً',
-    'sun2' => 'Ahad 13/12, 8:00-9:00 malam | الأحد 13 ديسمبر، 8-9 مساءً',
-    'sun3' => 'Ahad 13/12, 9:00-10:00 malam | الأحد 13 ديسمبر، 9-10 مساءً',
+    'sat1' => 'Sabtu 12/12, 1:00-3:00 petang | السبت 12 ديسمبر، 1-3 مساءً',
+    'sat2' => 'Sabtu 12/12, 3:00-5:00 petang | السبت 12 ديسمبر، 3-5 مساءً',
+    'sat3' => 'Sabtu 12/12, 5:00-7:00 petang | السبت 12 ديسمبر، 5-7 مساءً',
+    'sun1' => 'Ahad 13/12, 1:00-3:00 petang | الأحد 13 ديسمبر، 1-3 مساءً',
+    'sun2' => 'Ahad 13/12, 3:00-5:00 petang | الأحد 13 ديسمبر، 3-5 مساءً',
+    'sun3' => 'Ahad 13/12, 5:00-7:00 petang | الأحد 13 ديسمبر، 5-7 مساءً',
 ];
 
 function h($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
@@ -137,8 +137,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <p class="ar" lang="ar">شكرًا لك، وسنقوم بالتواصل معك عبر الواتساب.</p>
   </div>
 <?php else: ?>
-  <p>Sabtu 12 dan Ahad 13 Disember 2026, 7:00 - 10:00 malam (waktu Malaysia).
-    <span class="ar" lang="ar">السبت 12 والأحد 13 ديسمبر 2026، من 7 إلى 10 مساءً بتوقيت ماليزيا.</span></p>
+  <p>Sabtu 12 dan Ahad 13 Disember 2026, 1:00 - 7:00 petang (waktu Malaysia). Setiap sesi 2 jam.
+    <span class="ar" lang="ar">السبت 12 والأحد 13 ديسمبر 2026، من 1 إلى 7 مساءً بتوقيت ماليزيا. كل جلسة مدتها ساعتان.</span></p>
 
   <?php if ($error): ?><div class="box err" role="alert"><?= h($error) ?></div><?php endif; ?>
 
