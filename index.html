@@ -77,8 +77,8 @@ button,select{font-family:inherit}
       <button onClick="{{ mNav.programs }}" style="text-align:right;background:none;border:0;border-bottom:1px solid #F0F4FA;min-height:50px;padding:0 6px;font-size:16px;font-weight:600;color:#0E1B3D;cursor:pointer">البرامج</button>
       <button onClick="{{ mNav.cities }}" style="text-align:right;background:none;border:0;border-bottom:1px solid #F0F4FA;min-height:50px;padding:0 6px;font-size:16px;font-weight:600;color:#0E1B3D;cursor:pointer">دليل المدن</button>
       <button onClick="{{ mNav.quiz }}" style="text-align:right;background:none;border:0;border-bottom:1px solid #F0F4FA;min-height:50px;padding:0 6px;font-size:16px;font-weight:600;color:#0E1B3D;cursor:pointer">ساعدني أختار</button>
-      <button onClick="{{ mNav.about }}" style="text-align:right;background:none;border:0;min-height:50px;padding:0 6px;font-size:16px;font-weight:600;color:#0E1B3D;cursor:pointer">من نحن</button>
-      <a href="{{ waContact }}" target="_blank" rel="noopener" onClick="{{ closeMenu }}" style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:999px;background:linear-gradient(45deg,#0072FF,#22B5D8);color:#fff;font-size:15px;font-weight:600"><span style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1">chat</span>راسلنا على واتساب</a>
+      <button onClick="{{ mNav.about }}" style="text-align:right;background:none;border:0;border-bottom:1px solid #F0F4FA;min-height:50px;padding:0 6px;font-size:16px;font-weight:600;color:#0E1B3D;cursor:pointer">من نحن</button>
+      <a href="/contact/" style="display:flex;align-items:center;min-height:50px;padding:0 6px;font-size:16px;font-weight:600;color:#0E1B3D">راسلنا</a>
     </div>
   </sc-if>
   </sc-if>
@@ -94,9 +94,9 @@ button,select{font-family:inherit}
       <button onClick="{{ goQuiz }}" style="background:none;border:0;border-bottom:2px solid {{ nav.quiz.l }};cursor:pointer;padding:10px 14px;font-size:15px;font-weight:600;color:{{ nav.quiz.c }}">ساعدني أختار</button>
       <button onClick="{{ goAbout }}" style="background:none;border:0;border-bottom:2px solid {{ nav.about.l }};cursor:pointer;padding:10px 14px;font-size:15px;font-weight:600;color:{{ nav.about.c }}">من نحن</button>
     </nav>
-    <a href="{{ waContact }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;color:{{ hd.fg }}">
-      <span style="width:42px;height:42px;border-radius:50%;background:{{ hd.icBg }};color:{{ hd.icFg }};display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1">chat</span></span>
-      <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:12px;color:{{ hd.sub }}">تحتاج مساعدة؟</span><span style="font-size:14px;font-weight:600">راسلنا على واتساب</span></span>
+    <a href="/contact/" style="display:flex;align-items:center;gap:10px;color:{{ hd.fg }}">
+      <span style="width:42px;height:42px;border-radius:50%;background:{{ hd.icBg }};color:{{ hd.icFg }};display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:21px;line-height:1">mail</span></span>
+      <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:12px;color:{{ hd.sub }}">تحتاج مساعدة؟</span><span style="font-size:14px;font-weight:600">راسلنا</span></span>
     </a>
   </div>
   </sc-if>
@@ -952,6 +952,11 @@ button,select{font-family:inherit}
     </div>
   </div>
 </footer>
+
+<!-- Floating WhatsApp button on every page. On a city page on mobile it sits above the trip bar. -->
+<a href="{{ waContact }}" target="_blank" rel="noopener" aria-label="راسلنا على واتساب" title="راسلنا على واتساب" style="position:fixed;left:{{ waFloat.side }}px;bottom:{{ waFloat.bottom }}px;z-index:45;width:{{ waFloat.size }}px;height:{{ waFloat.size }}px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(18,140,64,.38);transition:bottom .25s ease">
+  <img src="assets/icons/whatsapp.svg" alt="" width="30" height="30" style="display:block;width:55%;height:55%">
+</a>
 
 <sc-if value="{{ bookingOpen }}" hint-placeholder-val="{{ false }}">
   <div onClick="{{ closeBooking }}" style="position:fixed;inset:0;z-index:60;background:rgba(14,27,61,.55);display:grid;place-items:center;padding:20px">
@@ -2188,6 +2193,10 @@ class Component extends DCLogic {
         about: () => { this.setState({ menu: false }); this.go('about'); }
       },
       waContact: this.wa('مرحبًا، عندي استفسار عن برامج تلبو شو'),
+      // The trip bar on mobile city pages is 72px tall from the screen edge, so the button sits above it.
+      waFloat: s.mobile
+        ? { side: 16, size: 54, bottom: (s.screen === 'city' && s.adBar) ? 84 : 16 }
+        : { side: 24, size: 60, bottom: 24 },
       youtubeUrl: this.lp('youtubeUrl') || 'https://www.youtube.com/',
       showDiscoveries: this.props.showDiscoveries ?? true,
       d1: this.yt(this.lp('disc1Url')), d2: this.yt(this.lp('disc2Url')), d3: this.yt(this.lp('disc3Url')),
