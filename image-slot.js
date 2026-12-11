@@ -91,7 +91,9 @@
 /* END USAGE */
 
 (() => {
-  const STATE_FILE = '.image-slots.state.json';
+  // Absolute, so the tourism site can live under /tourism/ and still find it.
+  // ?v=2: its image paths became absolute, so browsers must not reuse an older cached copy.
+  const STATE_FILE = '/.image-slots.state.json?v=2';
 
   // Unsplash terms require visible attribution wherever their photos
   // display, and every link back to unsplash.com must carry utm referral
