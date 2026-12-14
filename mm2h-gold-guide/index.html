@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قائمة عقارات MM2H</title>
+<meta name="claude:search" content="دليل عقارات لبرنامج ماليزيا بيتي الثاني MM2H. يختار القارئ المدينة من قائمة منسدلة فتظهر مشاريعها في عمود على اليمين، وبالضغط على مشروع تظهر تفاصيله على اليسار: السعر وعمر المبنى والحيازة ونوع السند والفئة والملاحظات وروابط الصور. تصميم بتدرج أخضر فاتح وأزرق، بطاقات وأزرار مستديرة بظل خفيف، فيها زر دليل الشراء والتمويل للأجنبي مع حاسبة للدفعة الأولى والدمغة، ومصطلحات تفتح شرحًا عند الضغط عليها، وصفحات منفصلة للتمويل والمصطلحات والأسئلة الشائعة. يشبه كتالوج عقارات أو قائمة مختصرة للمشتري.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Archivo:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g1:light-dark(#eaf6ee,#0f1d19);--g2:light-dark(#e6f0fa,#0e1826);--card:light-dark(#ffffff,#16242c);--ink:light-dark(#1d2f3a,#e4eef2);--mut:light-dark(#5d717c,#9fb4bd);--line:light-dark(#e1ebee,#243640);--soft:light-dark(#f2f8f5,#1b2c34);--green:#5aa97a;--blue:#3474b8;--grad:linear-gradient(120deg,#6dbb8c,#3d7fc2);--sh:0 6px 22px light-dark(rgba(52,116,184,.13),rgba(0,0,0,.45));--sh2:0 2px 10px light-dark(rgba(52,116,184,.10),rgba(0,0,0,.35));--warn:light-dark(#fff6dd,#3a3115);--ok:light-dark(#e8f5ec,#14322a);--red:#3474b8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(160deg,var(--g1),var(--g2)) fixed;min-height:100vh;color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+.num{font-family:Archivo,"IBM Plex Sans Arabic",sans-serif;font-weight:800;direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{height:6px;background:var(--grad)}
+header{padding:24px 16px 16px;max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.15;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:6px 0 0;color:var(--mut);font-size:15px}
+.city label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.city select{min-height:48px;min-width:250px;padding:8px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:17px;font-weight:600;box-shadow:var(--sh);cursor:pointer}
+.city select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.gbtn{min-height:48px;padding:8px 20px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 22px rgba(52,116,184,.3);transition:transform .15s}
+.gbtn:hover{transform:translateY(-1px)}
+.ov{position:fixed;inset:0;background:rgba(15,30,40,.45);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto;z-index:10}
+.ov.on{display:flex}
+.gd{background:var(--card);border-radius:22px;max-width:860px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.gd .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.gd h2{margin:0;font-size:clamp(24px,4vw,32px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gd .x{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);font-size:20px;cursor:pointer;box-shadow:var(--sh2)}
+.gd .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.gd .tabs button{min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-weight:600;box-shadow:var(--sh2)}
+.gd .tabs button[aria-selected=true]{background:var(--grad);color:#fff;border-color:transparent}
+.gd h3{color:var(--green);font-size:18px;margin:18px 0 8px}
+.gd ul{margin:0;padding-inline-start:20px}.gd li{margin:4px 0}
+.gd table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.gd th,.gd td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line)}
+.gd th{background:var(--soft);font-weight:700}
+.gd tr:last-child td{border-bottom:0}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}
+.calc label{font-size:14px;color:var(--mut);display:block;margin-bottom:4px}
+.calc input,.calc select{width:100%;min-height:46px;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:var(--sh2)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.res div{background:linear-gradient(150deg,var(--soft),var(--card));border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--sh2)}
+.res b{display:block;font-size:13px;color:var(--mut)}.res span{font-size:20px;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.fine{font-size:13px;color:var(--mut);margin-top:16px}
+.rules{max-width:1240px;margin:0 auto;padding:0 16px 18px;display:flex;flex-wrap:wrap;gap:8px}
+.rules{gap:6px}
+.rules span{background:transparent;padding:2px 10px;font-size:13px;line-height:1.6;border-radius:999px;border:1px solid light-dark(#255a8f,#8fb8e6);color:light-dark(#255a8f,#a9c9ec);font-weight:600}
+</style>
+<div class="bar"></div>
+<div id="home">
+<header>
+  <div>
+    <h1>قائمة عقارات MM2H</h1>
+    <p class="sub">دليل إرشادي للمشاريع السكنية المناسبة لفئة Gold، مرتبة حسب المنطقة. آخر تحديث: 14 ديسمبر 2026.</p>
+  </div>
+  <div class="hctl">
+    <div class="city">
+      <label for="city">المدينة</label>
+      <select id="city"></select>
+    </div>
+  </div>
+</header>
+<div class="rules">
+  <span>حد الأجنبي في كوالالمبور: RM1M</span>
+  <span>فئة Gold: عقار من RM1M</span>
+  <span>الدمغة 8% للأجنبي</span>
+  <span>المطلوب: Freehold، سند سكني، Non-Bumi</span>
+</div>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:0 16px 48px;display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.list{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.list h2{font-size:14px;color:var(--green);margin:4px 6px 8px;font-weight:700}
+.list ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.list button{width:100%;text-align:start;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;box-shadow:var(--sh2);transition:transform .15s,box-shadow .15s}
+.list button:hover{transform:translateY(-1px);box-shadow:var(--sh)}
+.list button[aria-current=true]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 24px rgba(52,116,184,.3)}
+.list .nm{font-weight:700;font-size:17px;direction:ltr;text-align:start;unicode-bidi:plaintext}
+.list .pr{font-size:14px;opacity:.8}
+.list .tg{grid-column:1/-1;font-size:13px;opacity:.75}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-start:6px;vertical-align:middle}
+.d-top{background:var(--blue);box-shadow:0 0 0 2px #fff}.d-ok{background:var(--green);box-shadow:0 0 0 2px #fff}.d-warn{background:#e0a526;box-shadow:0 0 0 2px #fff}
+</style>
+
+<style>
+.det{background:var(--card);border-radius:20px;padding:24px;box-shadow:var(--sh)}
+@media(max-width:820px){.det{padding:18px}}
+.det h2{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.15;direction:ltr;text-align:right;unicode-bidi:plaintext;color:var(--blue)}
+.kind{color:var(--mut);margin:6px 0 18px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+.big div{background:linear-gradient(150deg,var(--soft),var(--card));border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--sh2)}
+.big b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.big .t{font-size:17px;font-weight:700}
+.det h3{font-size:18px;margin:22px 0 8px;color:var(--green)}
+.det ul{margin:0;padding-inline-start:20px}
+.det li{margin:4px 0}
+.box{padding:12px 16px;margin:12px 0;border-radius:14px;box-shadow:var(--sh2)}
+.box.w{background:var(--warn);border-inline-start:4px solid #e0a526}.box.g{background:var(--ok);border-inline-start:4px solid var(--green)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;background:var(--grad);color:#fff;text-decoration:none;font-weight:600;box-shadow:0 6px 18px rgba(52,116,184,.25);transition:transform .15s,box-shadow .15s}
+.links a:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(52,116,184,.35)}
+.note{font-size:13px;color:var(--mut);margin-top:24px}
+</style>
+
+
+<style>
+.term{display:inline;background:none;border:0;padding:0;margin:0;font:inherit;color:light-dark(#255a8f,#a9c9ec);text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+.term:hover{text-decoration-style:solid}
+.tip{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,30,40,.35);z-index:20}
+.tip.on{display:flex}
+.tip div{background:var(--card);border-radius:18px;padding:18px 20px;max-width:420px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.25);border-top:5px solid var(--blue)}
+.tip h4{margin:0 0 6px;font-size:19px;color:var(--blue);direction:ltr;text-align:right;unicode-bidi:plaintext}
+.tip p{margin:0 0 12px}
+.tip button{min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;cursor:pointer}
+</style>
+<div class="tip" id="tip" role="dialog" aria-modal="true" aria-labelledby="tipT"><div><h4 id="tipT"></h4><p id="tipD"></p><button type="button" id="tipX">فهمت</button></div></div>
+<main>
+  <nav class="list" id="list" aria-label="المشاريع"></nav>
+  <section class="det" id="det" aria-live="polite"></section>
+</main>
+</div>
+
+<style>
+.nav3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.nav3 a{display:block;background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:var(--sh);text-decoration:none;border:1px solid var(--line);transition:transform .15s,box-shadow .15s}
+.nav3 a:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(52,116,184,.2)}
+.nav3 b{display:block;font-size:19px;color:var(--blue);margin-bottom:4px}
+.nav3 span{color:var(--mut);font-size:14px}
+.page{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+.page>section{background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--sh)}
+.page h2{margin:0 0 12px;font-size:clamp(24px,3.5vw,32px);color:var(--blue)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;font-weight:700;color:var(--blue);text-decoration:none}
+.page .gd{box-shadow:var(--sh)}
+.foot{max-width:1240px;margin:0 auto;padding:8px 16px 56px;display:grid;gap:22px}
+.foot section{background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--sh)}
+.foot h2{margin:0 0 12px;font-size:clamp(22px,3vw,28px);color:var(--blue)}
+.foot .lead{margin:0 0 14px;color:var(--mut)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0}
+.gl div{background:linear-gradient(150deg,var(--soft),var(--card));border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.gl dt{font-weight:700;color:var(--blue);direction:ltr;text-align:right;unicode-bidi:plaintext}
+.gl dd{margin:4px 0 0}
+.faq details{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--soft)}
+.faq summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:44px;list-style-position:inside}
+.faq details[open] summary{color:var(--blue)}
+.faq .a{padding:0 16px 14px}
+.faq .a p{margin:0 0 8px}
+.fin{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.fin p{margin:0;max-width:640px}
+</style>
+
+<div class="page" id="pg-finance" hidden><a class="back" href="#">← رجوع للقائمة</a><section class="gd"><h2 id="gt">دليل الشراء والتمويل للأجنبي</h2>
+  <div class="tabs" role="tablist">
+   <button role="tab" data-t="fin" aria-selected="true">التمويل</button>
+   <button role="tab" data-t="mm2h">فئة Gold</button>
+   <button role="tab" data-t="min">الحد الأدنى للسعر</button>
+   <button role="tab" data-t="cost">التكاليف والموافقة</button>
+   <button role="tab" data-t="steps">الخطوات</button>
+  </div>
+
+  <section data-p="fin">
+   <h3>كم يموّل البنك؟</h3>
+   <ul>
+    <li>البنوك تموّل الأجنبي عادة بين <strong>60% و80%</strong> من سعر العقار، حسب الدخل والموقع ونوع العقار.</li>
+    <li>الإقراض للأجنبي أشد: نسبة تمويل أقل، وإثبات دخل أقوى في الغالب.</li>
+   </ul>
+   <h3>احسب الدفعة الأولى والتكاليف</h3>
+   <div class="calc">
+    <div><label for="cp">سعر العقار (RM)</label><input id="cp" type="number" inputmode="numeric" min="0" step="10000" value="1500000"></div>
+    <div><label for="cl">نسبة التمويل</label><select id="cl"><option value="0.6">60%</option><option value="0.7">70%</option><option value="0.8">80%</option><option value="0">بدون تمويل (كاش)</option></select></div>
+   </div>
+   <div class="res">
+    <div><b>مبلغ القرض</b><span id="rL"></span></div>
+    <div><b>الدفعة الأولى</b><span id="rD"></span></div>
+    <div><b>ضريبة الدمغة 8%</b><span id="rS"></span></div>
+    <div><b>دمغة عقد القرض 0.5%</b><span id="rM"></span></div>
+    <div><b>المطلوب نقدًا (تقريبًا)</b><span id="rT"></span></div>
+    <div><b>مطابقة Gold</b><span id="rC" style="font-size:16px"></span></div>
+   </div>
+   <p class="fine">المطلوب نقدًا = الدفعة الأولى + الدمغة + دمغة القرض، من غير رسوم المحامي والتقييم والبنك. الدمغة تُحسب على الأعلى بين سعر العقد والقيمة السوقية.</p>
+  </section>
+
+  <section data-p="mm2h" hidden>
+   <h3>متطلبات فئة Gold</h3>
+   <table><thead><tr><th>البند</th><th>المطلوب</th></tr></thead><tbody>
+    <tr><td>الوديعة الثابتة</td><td>500,000 دولار</td></tr>
+    <tr><td>أقل سعر للعقار</td><td>RM1,000,000 (ويساوي حد كوالالمبور)</td></tr>
+    <tr><td>مدة التأشيرة</td><td>نحو 15 سنة</td></tr>
+   </tbody></table>
+   <ul style="margin-top:12px">
+    <li>الشراء إلزامي خلال مدة محددة بعد الموافقة، والاحتفاظ بالعقار نحو 10 سنوات.</li>
+    <li>الحد الفعلي هو الأعلى بين حد الفئة وحد الولاية.</li>
+    <li>فحص طبي وتأمين مطلوبان.</li>
+    <li>حامل MM2H ليس مقيمًا دائمًا، فيدفع دمغة الأجنبي 8%.</li>
+   </ul>
+  </section>
+
+  <section data-p="min" hidden>
+   <h3>أقل سعر يسمح به للأجنبي</h3>
+   <table><thead><tr><th>الولاية</th><th>شقق / Strata</th><th>بيوت أرضية</th></tr></thead><tbody>
+    <tr><td>كوالالمبور</td><td>RM1,000,000</td><td>RM1,000,000، وتحتاج موافقة</td></tr>
+    <tr><td>سيلانجور (المناطق 1–3)</td><td>RM2,000,000</td><td>Strata أرضي فقط</td></tr>
+    <tr><td>بينانج – الجزيرة</td><td>RM1,000,000</td><td>RM3,000,000</td></tr>
+    <tr><td>بينانج – البر</td><td>RM500,000</td><td>RM1,000,000</td></tr>
+    <tr><td>جوهور</td><td>RM1,000,000</td><td>RM2,000,000 في المناطق الدولية</td></tr>
+   </tbody></table>
+   <h3>ممنوع على الأجنبي</h3>
+   <ul><li>السكن منخفض ومتوسط التكلفة، والسكن الميسّر.</li><li>وحدات حصة البوميبوترا (Bumi lot).</li><li>أراضي المحميات الملاوية (Malay Reserve).</li></ul>
+   <p class="fine">الولايات قد تعدّل حدودها، والوصول للسعر لا يضمن الموافقة.</p>
+  </section>
+
+  <section data-p="cost" hidden>
+   <h3>التكاليف</h3>
+   <ul>
+    <li>ضريبة الدمغة <strong>8%</strong> على الأجنبي من 1 يناير 2026، للمشاريع الجديدة والـ Subsale، والعبرة بتاريخ توقيع مستند النقل.</li>
+    <li>في الملكية المشتركة، حصة الأجنبي تتحمل الدمغة بنسبتها.</li>
+    <li>دمغة عقد القرض 0.5%، ورسوم المحامي والتقييم والبنك.</li>
+    <li>الصيانة الشهرية: نحو RM100–130 في المجمعات الأرضية، ونحو RM600–800 في الكوندو.</li>
+   </ul>
+   <h3>موافقة الولاية</h3>
+   <ul>
+    <li>لازمة لكل عقار يشتريه أجنبي، حتى الـ Freehold.</li>
+    <li>تستغرق عادة بضعة أشهر، فاحسبها ضمن مهلة إثبات الشراء في MM2H.</li>
+    <li>السعر المكتوب في العقد هو المعتمد في الأهلية والموافقة.</li>
+   </ul>
+  </section>
+
+  <section data-p="steps" hidden>
+   <h3>الخطوات بالترتيب</h3>
+   <ol style="padding-inline-start:22px">
+    <li>الحصول على موافقة MM2H المبدئية وتأكيد مهلة الشراء.</li>
+    <li>اختيار العقار: Freehold، سند سكني، Non-Bumi، فوق حد الولاية.</li>
+    <li>محامٍ مستقل يعمل لصالحك يجري بحثًا في السند (Land search).</li>
+    <li>عقد البيع (SPA) بسعر لا يقل عن الحد.</li>
+    <li>طلب موافقة الولاية.</li>
+    <li>دفع ضريبة الدمغة ونقل الملكية.</li>
+    <li>تقديم إثبات الشراء إلى MOTAC.</li>
+   </ol>
+  </section>
+
+  <p class="fine">معلومات عامة وليست استشارة قانونية أو مالية. المصدر الرئيسي: <a href="https://www.iproperty.com.my/guides/foreigners-buying-property-malaysia-complete-guide-12332" target="_blank" rel="noopener">دليل iProperty للأجانب (فبراير 2026)</a>. تأكد من MOTAC والمحامي قبل أي دفعة.</p>
+ </section></div>
+<div class="page" id="pg-glossary" hidden><a class="back" href="#">← رجوع للقائمة</a><section>
+  <h2>مصطلحات عقارية</h2>
+  <p class="lead">المصطلحات المستخدمة في الدليل. وأي مصطلح أزرق في الصفحة يفتح شرحه عند الضغط عليه.</p>
+  <dl class="gl" id="gloss"></dl>
+ </section>
+ </div>
+<div class="page" id="pg-faq" hidden><a class="back" href="#">← رجوع للقائمة</a><section class="faq" id="faq">
+  <h2>أسئلة شائعة</h2>
+  <details><summary>ما الفرق بين Freehold وLeasehold، وهل يؤثر على الشراء؟</summary><div class="a"><p>Freehold ملكية دائمة بلا مدة. Leasehold حق انتفاع لمدة محددة، غالبًا 99 سنة، تنقص قيمته مع مرور الوقت ويحتاج تجديدًا بمقابل.</p><p>الاثنان مقبولان في MM2H، لكن Freehold أسهل في إعادة البيع وأفضل للتمويل، ولهذا يركز عليه هذا الدليل.</p></div></details>
+  <details><summary>يعني إيه أن تكون الوحدة Non-Bumi؟</summary><div class="a"><p>المطورون ملزمون بتخصيص نسبة من وحدات كل مشروع للبوميبوترا (المواطنين الملايو والسكان الأصليين)، وتسمى Bumi lot. الأجنبي ممنوع من شرائها حتى لو كان المشروع كله مناسبًا.</p><p>لذلك لازم تتأكد أن وحدتك Non-Bumi، والمحامي يتأكد من ذلك من السند.</p></div></details>
+  <details><summary>لو السند Strata مع الكوندو، هل سأدفع صيانة الكوندو؟</summary><div class="a"><p>نعم غالبًا. في Strata المشترك تدفع رسوم صيانة وصندوق احتياطي حسب حصة وحدتك. الطريقة الوحيدة لتجنبها هي السند الفردي (Individual)، لكن إن كنت تستخدم مرافق الكوندو فستدفع رسوم حراسة أو جمعية سكان بشكل ما.</p><p>السؤال المهم: كم ستدفع شهريًا وعلى ماذا. اسأل الإدارة عن نوع السند والرسوم الشهرية وصندوق الاحتياطي.</p></div></details>
+  <details><summary>هل الـ Service Residence مقبولة لـ MM2H؟</summary><div class="a"><p>كثير منها مبني على أرض تجارية، وقبول السند التجاري لشرط العقار غير مؤكد. لو سندها سكني فلا مشكلة. اسأل MOTAC كتابيًا وتأكد من نوع السند قبل الدفع.</p></div></details>
+  <details><summary>هل أقدر أشتري بأقل من RM1M؟</summary><div class="a"><p>لا. حد الأجنبي في كوالالمبور RM1M، وهو نفس حد فئة Gold. والسعر المعتمد هو المكتوب في عقد البيع (SPA)، فلا تفاوض لسعر أقل من الحد.</p></div></details>
+  <details><summary>هل أقدر أشتري مشروع على الخارطة؟</summary><div class="a"><p>غير مؤكد. MM2H يطلب إثبات الشراء خلال مدة محددة بعد الموافقة، والمشاريع على الخارطة قد تتأخر. اسأل MOTAC كتابيًا هل يقبل عقد الشراء قبل التسليم.</p></div></details>
+  <details><summary>ضريبة الدمغة 8% تُحسب على إيه؟</summary><div class="a"><p>على الأعلى بين سعر العقد والقيمة السوقية، وتطبق على الأجنبي غير المقيم الدائم منذ 1 يناير 2026، للمشاريع الجديدة والـ Subsale. حامل MM2H يدفعها لأنه ليس مقيمًا دائمًا.</p></div></details>
+  <details><summary>ليه القواعد صعبة على الأجنبي؟</summary><div class="a"><p>الحكومة تريد استثمار الأجانب في العقارات الأغلى، وتحمي السكن الميسّر للمواطنين بحدود السعر ومنع الوحدات منخفضة التكلفة وحصص البوميبوترا. والأرض شأن الولاية، فكل ولاية لها حدودها. والدمغة 8% وقفل إعادة البيع 10 سنوات هدفهما الحد من المضاربة.</p></div></details>
+  <details><summary>كم يموّل البنك الأجنبي؟</summary><div class="a"><p>عادة بين 60% و80% حسب الدخل والموقع ونوع العقار، مع متطلبات إثبات دخل أقوى. افتح <a href="#finance">دليل التمويل</a> لحساب الدفعة الأولى.</p></div></details>
+ </section>
+</div>
+
+<footer class="foot">
+ <nav class="nav3" aria-label="صفحات الدليل">
+  <a href="#finance"><b>دليل الشراء والتمويل</b><span>نسبة التمويل، حاسبة الدفعة الأولى والدمغة، متطلبات Gold، الخطوات</span></a>
+  <a href="#glossary"><b>مصطلحات عقارية</b><span>تعريف كل مصطلح مستخدم في الدليل</span></a>
+  <a href="#faq"><b>أسئلة شائعة</b><span>إجابات أوضح للأسئلة المتكررة</span></a>
+ </nav>
+</footer>
+<script>
+{
+const C=[
+{id:'bukit-jalil',name:'Bukit Jalil — كوالالمبور',p:[
+// ---------- شقق ----------
+{n:'KM1 East',k:'شقة',g:'شقق',dot:'top',tag:'الأفضل حتى الآن',
+ price:'RM1.18M – 1.70M',size:'1,878 – 2,021 قدم²',psf:'≈ RM740–820',year:'2014',age:'≈ 12 سنة',ten:'Freehold',title:'غير مذكور (يُفترض سكني Strata)',cat:'Gold ✓',
+ facts:['المطور Berjaya Land. برج من 27 طابقًا (154 شقة) و24 فيلا، أي 178 وحدة.','مصعد خاص لكل وحدة، و3 مواقف، وإطلالة على ملعب Bukit Jalil للغولف والحديقة.','الصيانة نحو RM0.39 للقدم² (قرابة RM790 شهريًا).','LRT Awan Besar على بعد نحو 1.3 كم.'],
+ warn:[],
+ check:['نسخة السند: سكني، Non-Bumi، بلا رهن.','متوسط الصفقات الفعلية في المشروع.','حالة المبنى والمصاعد (عمره 12 سنة).'],
+ cost:'الدمغة 8% ≈ RM94,000 – 136,000',
+ links:[{t:'إعلان للاسترشاد',u:'https://www.iproperty.com.my/property/bukit-jalil/km-1-east/sale-501735268/'}]},
+{n:'The Tropika',k:'شقة (Service Residence بسند سكني)',g:'شقق',dot:'top',tag:'وحدات الغولف فقط',
+ price:'RM1.10M – 1.32M',size:'1,318 قدم² (Type C)',psf:'≈ RM835–1,000',year:'2023',age:'≈ 3 سنوات',ten:'Freehold',title:'سكني حسب مراجعة الإطلاق',cat:'Gold ✓',
+ facts:['المطور Berjaya. 868 وحدة في 4 أبراج على 6.5 فدان، مسوّر بحراسة، 5–7 وحدات في الطابق.','المساحات المتاحة: 732 و974 و1,251 و1,318 قدم². فقط 1,318 وبعض 1,251 بإطلالة غولف تتجاوز RM1M.','الصيانة RM0.462 للقدم² شاملة صندوق الاحتياطي (نحو RM610–730 شهريًا).','وحدات الغولف بمساحة 1,318 قدم² تتراوح بين RM1.1M وRM1.32M.'],
+ warn:['الوحدات بلا إطلالة غولف تُباع بنحو RM840 ألفًا، أي تحت حد الأهلية. اشترِ وحدة غولف فقط.','المشروع مختلط (سوبرماركت ومحلات). تأكد أن سند الأبراج سكني ومنفصل.'],
+ check:['أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM88,000 – 101,000',
+ links:[{t:'إعلان: وحدة غولف',u:'https://www.propertyguru.com.my/property-listing/the-tropika-for-sale-by-marilyn-khor-500731549'},{t:'إعلان: وحدة غولف 2',u:'https://www.iproperty.com.my/property/bukit-jalil/the-tropika/sale-502418009/'}]},
+{n:'The Rainz',k:'شقة (Condominium)',g:'شقق',dot:'ok',tag:'سعر قابل للتفاوض',
+ price:'RM1.15M – 1.35M (للوحدات الكبيرة)',size:'1,722 – 1,930 قدم²',psf:'≈ RM600–700 (متوسط الصفقات RM614)',year:'2015 أو 2018',age:'8–11 سنة',ten:'Freehold (أغلب المصادر)',title:'سكني Strata',cat:'Gold ✓',
+ facts:['المطور Exsim. 3 أبراج من 35 طابقًا على 5 فدادين (624 وحدة حسب الإطلاق).','LRT Awan Besar على بعد نحو 440 مترًا.','متوسط صفقات المشروع RM614 للقدم² (النطاق RM592–650).'],
+ warn:['بعض المصادر تذكر المشروع Leasehold، فتأكد من الحيازة في السند.'],
+ check:['الحيازة من السند (Freehold؟).','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM92,000 – 108,000',
+ links:[{t:'إعلان للاسترشاد',u:'https://www.iproperty.com.my/property/bukit-jalil/the-rainz/sale-30008737/'}]},
+{n:'Park Green Pavilion',k:'شقة على الخارطة (Service Residence)',g:'شقق',dot:'warn',tag:'تسليم 2029',
+ price:'من RM1,200,000',size:'1,201 – 1,905 قدم²',psf:'≈ RM999',year:'التسليم مارس 2029',age:'لم يُبنَ بعد',ten:'Freehold',title:'iProperty: سكني Strata (أكّد)',cat:'Gold ✓',
+ facts:['المطور Malton. 453 وحدة في 47 طابقًا على نحو 0.97 فدان.','جسر مشاة إلى Pavilion Bukit Jalil، وإطلالة على حديقة 80 فدانًا.','3–4 غرف، و6–7 وحدات في الطابق.'],
+ warn:['على الخارطة: هل تقبل MOTAC عقد الشراء لإثبات شرط العقار؟','كثافة عالية (نحو 470 وحدة للفدان) وملاصق للمول، فليس هادئًا.','عرض خصم مبكر 10%: السعر في العقد بعد الخصم يجب أن يبقى فوق RM1M.'],
+ check:['نوع السند كتابيًا من المطور.','وحدة غير مخصصة للبوميبوترا.'],
+ cost:'الدمغة 8% ≈ RM96,000',
+ links:[{t:'صفحة المشروع والصور',u:'https://www.iproperty.com.my/condo/park-green-pavilion-bukit-jalil-20335'}]},
+// ---------- بيوت ----------
+{n:'Taman Esplanad',k:'بيت تراس 2.5 طابق',g:'بيوت',dot:'top',tag:'مسوّر قرب الغولف',
+ price:'RM2.0M – 2.2M (تراس 24×85)',size:'بناء ≈ 3,200 / أرض 2,040 قدم²',psf:'—',year:'غير مذكور',age:'غير معروف (المجمع موجود منذ 2015 على الأقل)',ten:'Freehold',title:'غير مذكور (فردي أو Strata)',cat:'Gold ✓',
+ facts:['مجمع مسوّر بحراسة قرب نادي Bukit Jalil للغولف، فيه بنغلوات وتراس ومحلات.','رسوم الحراسة نحو RM120–130 شهريًا.'],
+ warn:[],
+ check:['سنة إتمام البيت.','نوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% ≈ RM160,000 – 176,000',
+ links:[{t:'إعلان للاسترشاد',u:'https://www.iproperty.com.my/property/bukit-jalil/taman-esplanad/sale-502373120/'}]},
+{n:'The Andes (Villa)',k:'بيت تراس 3 طوابق داخل مجمع كوندو',g:'بيوت',dot:'top',tag:'الأهدأ: 22 بيتًا',
+ price:'RM1.6M – 1.68M (زاوية حتى 1.9M)',size:'بناء 3,537 / أرض 2,200 قدم²',psf:'≈ RM450–475 للبناء',year:'أغسطس 2018',age:'≈ 8 سنوات',ten:'Freehold',title:'غالبًا Strata مع الكوندو (أكّد)',cat:'Gold ✓',
+ facts:['المطور Villamas. 22 بيتًا فقط بجانب برجين كوندو، مسوّر بحراسة.','السكان يستخدمون مرافق الكوندو: مسبح، جيم، ملعب ريشة، ماركت.','6+1 غرف و6 حمامات، وحديقة خاصة نحو 508 قدم².','على حدود Bukit Jalil وPuchong (Kinrara). LRT Alam Sutera نحو 1.6 كم.'],
+ warn:['إن كان السند Strata مع الكوندو فستشارك في رسوم صيانته.','عدد المشترين عند إعادة البيع أقل لصغر المجمع.'],
+ check:['نوع السند ورسوم الصيانة.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM128,000 – 134,000',
+ links:[{t:'إعلانات البيوت',u:'https://www.iproperty.com.my/3-terraced-house-for-sale/at-the-andes-condo-villa-bukit-jalil-6539'}]},
+{n:'Laman Bayu',k:'بيت تراس 3 طوابق',g:'بيوت',dot:'ok',tag:'40 بيتًا فقط',
+ price:'RM1.27M – 1.6M',size:'بناء ≈ 2,975 / أرض 1,584 قدم² (22×72)',psf:'≈ RM430–540 للبناء',year:'غير مذكور',age:'غير معروف',ten:'Freehold',title:'غير مذكور',cat:'Gold ✓',
+ facts:['مجمع مسوّر بحراسة ونادٍ، نحو 40 بيتًا.','5 غرف و5 حمامات تقريبًا.','قرب Pavilion Bukit Jalil ومدرسة Lai Meng (أقل من 1 كم).','المطور Bayu Melati. بعض الوحدات Non-Bumi.'],
+ warn:[],
+ check:['سنة الإتمام.','نوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM102,000 – 128,000',
+ links:[{t:'إعلان للاسترشاد',u:'https://www.iproperty.com.my/property/bukit-jalil/laman-bayu/sale-501645045/'}]},
+{n:'Seri Jalil',k:'سوبرلينك وشبه منفصل 2.5–3 طوابق',g:'بيوت',dot:'ok',tag:'مسوّر، قرب LRT',
+ price:'RM1.77M – 2.5M',size:'مثال: بناء ≈ 3,300 / أرض 23×80',psf:'≈ RM540–760 للبناء',year:'2012',age:'≈ 14 سنة',ten:'Freehold',title:'غير مذكور',cat:'Gold ✓',
+ facts:['المطور Magna Prima. على 10.86 فدان Freehold، مسوّر بحراسة.','بجانب مدرسة Lai Meng، وLRT Awan Besar نحو 640 م – 1 كم.'],
+ warn:['أغلب البيوت مجددة وموسعة.'],
+ check:['موافقة DBKL على التوسعات.','نوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM142,000 – 200,000',
+ links:[{t:'إعلانات المشروع',u:'https://www.iproperty.com.my/property-for-sale/at-seri-jalil-10406'}]},
+{n:'Jalil Sutera',k:'شبه منفصل وسوبرلينك 2.5 طابق',g:'بيوت',dot:'ok',tag:'60 وحدة',
+ price:'RM1.75M – 2.1M',size:'مثال: بناء 3,186–3,350 / أرض 23×80',psf:'≈ RM550–630 للبناء',year:'غير مذكور',age:'غير معروف (صفقات منذ 2013)',ten:'Freehold',title:'غير مذكور',cat:'Gold ✓',
+ facts:['المطور Ho Hup. مجمع مسوّر بحراسة، نحو 60 وحدة.','مقابل مدرسة Lai Meng، وLRT Awan Besar نحو 630 م.'],
+ warn:[],
+ check:['سنة الإتمام.','نوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM140,000 – 168,000',
+ links:[{t:'إعلان للاسترشاد',u:'https://www.iproperty.com.my/property/bukit-jalil/jalil-sutera/sale-102394062/'}]},
+{n:'Alam Sutera',k:'مجمع مختلط (تراس، شبه منفصل، بنغلو)',g:'بيوت',dot:'warn',tag:'الحيازة متضاربة',
+ price:'RM1.05M – 4.88M',size:'يختلف حسب النوع',psf:'—',year:'2007 – 2011 حسب المرحلة',age:'≈ 15–19 سنة',ten:'غالبًا Leasehold',title:'غير مذكور',cat:'Gold ✓ (حسب السعر)',
+ facts:['مجمع مسوّر بحراسة على 71 فدانًا.','المطور I&P (أصبحت ضمن SP Setia) وSPNB في بعض المراحل.'],
+ warn:['أغلب الوحدات Leasehold (مثلًا حتى 2095)، وهذا يخالف شرط Freehold.','الطرف الأدنى من الأسعار قريب من حد الأهلية.'],
+ check:['الحيازة لكل وحدة من السند.'],
+ cost:'حسب السعر',
+ links:[{t:'إعلانات المشروع',u:'https://www.iproperty.com.my/property-for-sale/at-alam-sutera-10588'}]},
+{n:'Paragon Heights',k:'سوبرلينك 3 طوابق',g:'بيوت',dot:'warn',tag:'Leasehold',
+ price:'RM1.2M – 1.39M (زاوية حتى 2.28M)',size:'بناء ≈ 3,388 / أرض 22×85',psf:'≈ RM355–410 للبناء',year:'2007',age:'≈ 19 سنة',ten:'Leasehold (93 سنة)',title:'غير مذكور',cat:'Gold ✓',
+ facts:['مجمع مسوّر بكروت دخول، نحو 345 بيتًا، على تلة تطل على Bandar Kinrara.','رسوم الحراسة نحو RM100 شهريًا. بعض الوحدات Non-Bumi.'],
+ warn:['Leasehold وليس Freehold، فيخالف شرطك.','الطرف الأدنى من الأسعار قريب من حد الأهلية.'],
+ check:['المدة المتبقية من عقد الإيجار.'],
+ cost:'الدمغة 8% ≈ RM96,000 – 111,000',
+ links:[{t:'إعلانات المشروع',u:'https://www.propertyguru.com.my/property-for-sale/at-paragon-heights-10913'}]},
+{n:'Mutiara Bukit Jalil',k:'بيوت أرضية',g:'بيوت',dot:'warn',tag:'يحتاج بحث',
+ price:'غير متوفر',size:'—',psf:'—',year:'غير مذكور',age:'غير معروف',ten:'غير مؤكد',title:'غير مذكور',cat:'—',
+ facts:['يوصف بأنه مسوّر أو بحراسة.'],
+ warn:['غير واضح إن كانت الحراسة للمنطقة كلها أم لشوارع معينة.','لم نراجع بياناته بعد.'],
+ check:['الأسعار، والحيازة، وسنة الإتمام، والحراسة.'],
+ cost:'—',links:[]}
+]}
+,{id:'mont-kiara',name:'Mont Kiara — كوالالمبور',p:[
+{n:'Agile Mont Kiara',k:'شقة (Condominium)',g:'شقق',dot:'top',tag:'سند سكني، 10 فدادين',
+ price:'RM1.03M – 4.3M',size:'1,162 – 5,037 قدم²',psf:'≈ RM1,000–1,100',year:'2019',age:'≈ 7 سنوات',ten:'Freehold',title:'سكني فردي (Individual)',cat:'Gold ✓ (الوحدات الكبيرة)',
+ facts:['813 وحدة في 11 برجًا (7–44 طابقًا) على 10 فدادين، أي نحو 82 وحدة للفدان، و60% من الأرض مساحات خضراء.','المطور Agile بالشراكة مع PJD. يقع في Dutamas على حدود Mont Kiara.','أمثلة أسعار: 3+1 غرف 1,560 قدم² نحو RM1.58M، و4+1 غرف 2,065 قدم² نحو RM2.28M.'],
+ warn:[],
+ check:['نسخة السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','رسوم الصيانة.'],
+ cost:'الدمغة 8% ≈ RM126,000 – 182,000',
+ links:[{t:'إعلانات المشروع',u:'https://www.iproperty.com.my/condo/agile-mont-kiara-8306'}]},
+{n:'Trinity Pentamont',k:'شقة (Condominium) بطراز البنتهاوس',g:'شقق',dot:'top',tag:'وحدات كبيرة 2,057+ قدم²',
+ price:'RM1.78M – 2.23M',size:'2,057 – 2,126 قدم²',psf:'≈ RM840–1,050',year:'يناير 2022',age:'≈ 5 سنوات',ten:'Freehold',title:'سكني (Condominium) — أكّد',cat:'Gold ✓',
+ facts:['41 طابقًا، 330 وحدة على 1.17 هكتار، المطور Modern Pandora.','وحدات 4+1 و5+1 غرف، كثير منها Dual Key، و3–4 مواقف.','قرب Garden International School وMont Kiara International School.'],
+ warn:['كثافة أعلى للأرض (نحو 115 وحدة للفدان).'],
+ check:['نسخة السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','رسوم الصيانة.'],
+ cost:'الدمغة 8% ≈ RM142,000 – 178,000',
+ links:[{t:'إعلان للاسترشاد',u:'https://www.iproperty.com.my/property/mont-kiara/trinity-pentamont/sale-501252236/'}]},
+{n:'Sunway Mont Residences',k:'شقة (Condominium)',g:'شقق',dot:'ok',tag:'شارع مسدود، هادئ',
+ price:'RM0.93M – 1.8M',size:'1,122 – 1,906 قدم²',psf:'≈ RM830–1,020',year:'2020',age:'≈ 6 سنوات',ten:'Freehold',title:'سكني Strata',cat:'Gold ✓ (الوحدات الكبيرة)',
+ facts:['برج واحد من 37 طابقًا، 288 وحدة على 2.88 فدان، المطور Sunway.','في نهاية شارع مسدود (Jalan Kiara 5)، فهو أهدأ وأكثر خصوصية.','الصيانة نحو RM0.33 للقدم². بعض الوحدات Non-Bumi.'],
+ warn:['وحدات 1,122 قدم² تُباع بنحو RM930 ألف – 1.15M، أي تحت الحد أو عنده. اختر الوحدات الأكبر (حتى 1,906 قدم²).'],
+ check:['مساحة الوحدة وسعرها فوق RM1M بهامش.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM85,000 – 144,000',
+ links:[{t:'إعلانات المشروع',u:'https://www.propertyguru.com.my/condo-for-sale/at-sunway-mont-residences-8297'}]},
+{n:'Residensi Sefina',k:'شقة (Condominium)',g:'شقق',dot:'ok',tag:'245 وحدة فقط',
+ price:'RM1.1M – 1.6M',size:'1,333 – 1,771 قدم²',psf:'≈ RM825–1,050 (متوسط الصفقات RM794)',year:'2019',age:'≈ 7 سنوات',ten:'Freehold',title:'سكني فردي (Individual)',cat:'Gold ✓',
+ facts:['35 طابقًا، 245 وحدة على 3.06 فدان، المطور UEM Sunrise.','تصميم بطابع الرحلات البحرية، وحراسة 24 ساعة.','بعض الوحدات Non-Bumi.'],
+ warn:['وحدة 1,333 قدم² بمتوسط الصفقات تساوي نحو RM1.06M، أي على حافة الحد. الأفضل 1,548 قدم² فأكثر.'],
+ check:['سعر العقد فوق RM1M بهامش.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM88,000 – 128,000',
+ links:[{t:'إعلان للاسترشاد',u:'https://www.iproperty.com.my/property/mont-kiara/residensi-sefina-mont-kiara/sale-501748302/'}]},
+{n:'Residensi Solaris Parq',k:'Service Residence بسند سكني',g:'شقق',dot:'ok',tag:'بجانب Publika',
+ price:'RM1.3M – 2.38M',size:'721 – 1,432 قدم² (المناسب 1,022+)',psf:'≈ RM1,240–1,350',year:'2022',age:'≈ 4–5 سنوات',ten:'Freehold',title:'سكني (حسب مراجعة الإطلاق)',cat:'Gold ✓',
+ facts:['برجان من 41 طابقًا، 576 وحدة على 3.67 فدان، المطور UEM Sunrise.','وحدة 2 غرف 1,022 قدم² بـ RM1,380,000، و3 غرف 1,423 قدم² بنحو RM1.8M.','بعض الوحدات Non-Bumi.'],
+ warn:['بجانب Publika ومجمع تجاري، فهو أقل هدوءًا.','سعر القدم الأعلى بين مشاريع Mont Kiara في القائمة.'],
+ check:['نسخة السند (سكني).','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM104,000 – 190,000',
+ links:[{t:'إعلانات المشروع',u:'https://www.propertyguru.com.my/condo/residensi-solaris-parq-9933'}]},
+{n:'Allevia',k:'شقة (Condominium)',g:'شقق',dot:'top',tag:'4 وحدات في الطابق',
+ price:'RM1.89M – 2.6M',size:'1,757 قدم²',psf:'≈ RM1,076–1,480',year:'2025',age:'≈ سنة',ten:'Freehold',title:'غير مؤكد',cat:'Gold ✓',
+ facts:['المطور UEM Sunrise، على 2.94 فدان، كثافة منخفضة.','4 وحدات فقط في الطابق بلا جدران مشتركة.','قرب Sunway 163 Mall وGlobal Doctors Hospital.'],
+ warn:[],
+ check:['نوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','متوسط الصفقات الفعلية.'],
+ cost:'الدمغة 8% ≈ RM151,000 – 208,000',
+ links:[{t:'إعلان للاسترشاد',u:'https://www.iproperty.com.my/property/mont-kiara/allevia/sale-502002673/'}]},
+{n:'Bon Kiara',k:'شقة على الخارطة (Condominium)',g:'شقق',dot:'warn',tag:'تسليم 2027',
+ price:'RM2.0M – 3.0M',size:'2,081 – 3,075 قدم²',psf:'—',year:'التسليم الربع الأول 2027',age:'قيد الإنشاء',ten:'Freehold',title:'سكني Strata',cat:'Gold ✓',
+ facts:['410 وحدات في برجين من 43 طابقًا، 6 وحدات في الطابق.','على Jalan Kiara 3، بتصميم متوسطي ووحدات كبيرة.'],
+ warn:['على الخارطة: هل تقبل MOTAC عقد الشراء لإثبات شرط العقار؟',],
+ check:['السعر الرسمي من المطور.','وحدة غير مخصصة للبوميبوترا.'],
+ cost:'الدمغة 8% ≈ RM160,000 – 240,000',
+ links:[{t:'إعلان للاسترشاد',u:'https://www.propertyguru.com.my/property-listing/bon-kiara-for-sale-by-chester-tan-502312378'}]},
+// ---------- بيوت Mont Kiara ----------
+{n:'Majestic @ Kiara Reserve',k:'بيوت أرضية',g:'بيوت',dot:'warn',tag:'على الخارطة، بجانب الغابة',price:'RM1.08M – 3.30M',size:'حسب البيت',psf:'—',year:'التسليم الربع الأخير 2029',age:'قيد الإنشاء',ten:'Freehold',title:'غير مذكور',cat:'Gold ✓',
+ facts:['الحراسة: مسوّر بحراسة ✓','السعر يعتمد على مساحة الأرض ونوع البيت.','101 وحدة فقط بجانب غابة Bukit Kiara، بين فلل وشقق.','فلل 5 طوابق بمصعد خاص وسطح، أرض 3,800–4,994 قدم²، وإطلالة على KLCC.','الأسعار الأقل (من 1.08M) غالبًا للشقق، والفلل نحو RM3.3M.'],
+ warn:['على الخارطة: هل تقبل MOTAC عقد الشراء لإثبات شرط العقار؟','الطرف الأعلى من الأسعار فوق ميزانيتك.'],
+ check:['الحيازة (Freehold؟) من السند.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا)، وأن الأرض ليست Malay Reserve.','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% من سعر البيت (RM2M = RM160,000)',links:[]},
+{n:'Serene Mont Kiara',k:'بيوت أرضية',g:'بيوت',dot:'ok',tag:'الأحدث بين البيوت الجاهزة',price:'RM2.40M – 15.0M',size:'حسب البيت',psf:'—',year:'2022',age:'≈ 4 سنوات',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['الحراسة: غير مؤكد','السعر يعتمد على مساحة الأرض ونوع البيت.'],
+ warn:['الحراسة غير مؤكدة.','فوق ميزانيتك RM1–2M.'],
+ check:['الحيازة (Freehold؟) من السند.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا)، وأن الأرض ليست Malay Reserve.','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% من سعر البيت (RM2M = RM160,000)',links:[]},
+{n:'Villa Serene Kiara',k:'بيوت أرضية',g:'بيوت',dot:'warn',tag:'فوق الميزانية',price:'RM4.20M – 9.30M',size:'حسب البيت',psf:'—',year:'2013',age:'≈ 13 سنة',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['الحراسة: غير مؤكد','السعر يعتمد على مساحة الأرض ونوع البيت.','مشروع منفصل عن Serene Kiara.'],
+ warn:['الحراسة غير مؤكدة.','فوق ميزانيتك RM1–2M.'],
+ check:['الحيازة (Freehold؟) من السند.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا)، وأن الأرض ليست Malay Reserve.','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% من سعر البيت (RM2M = RM160,000)',links:[]},
+{n:'Impian Villas',k:'بيوت أرضية',g:'بيوت',dot:'ok',tag:'الأقرب لميزانيتك',price:'RM2.30M – 3.65M',size:'حسب البيت',psf:'—',year:'2010 أو 2012',age:'≈ 14–16 سنة',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['الحراسة: مسوّر بحراسة ✓','السعر يعتمد على مساحة الأرض ونوع البيت.'],
+ warn:['فوق ميزانيتك RM1–2M.'],
+ check:['الحيازة (Freehold؟) من السند.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا)، وأن الأرض ليست Malay Reserve.','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% من سعر البيت (RM2M = RM160,000)',links:[]},
+{n:'Lumina Kiara',k:'بيوت أرضية',g:'بيوت',dot:'ok',tag:'فوق الميزانية',price:'RM4.59M – 4.80M',size:'حسب البيت',psf:'—',year:'2010',age:'≈ 16 سنة',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['الحراسة: مسوّر بحراسة ✓','السعر يعتمد على مساحة الأرض ونوع البيت.'],
+ warn:['فوق ميزانيتك RM1–2M.'],
+ check:['الحيازة (Freehold؟) من السند.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا)، وأن الأرض ليست Malay Reserve.','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% من سعر البيت (RM2M = RM160,000)',links:[]},
+{n:'Serene Kiara',k:'بيوت أرضية',g:'بيوت',dot:'ok',tag:'نادٍ ومسبح',price:'RM2.80M – 10.05M',size:'حسب البيت',psf:'—',year:'2009 أو 2010',age:'≈ 16–17 سنة',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['الحراسة: مسوّر بحراسة ✓ ونادٍ ومسبح','السعر يعتمد على مساحة الأرض ونوع البيت.','مشروع منفصل عن Villa Serene Kiara.'],
+ warn:['فوق ميزانيتك RM1–2M.'],
+ check:['الحيازة (Freehold؟) من السند.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا)، وأن الأرض ليست Malay Reserve.','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% من سعر البيت (RM2M = RM160,000)',links:[]},
+{n:'Amarin Kiara',k:'بيوت أرضية',g:'بيوت',dot:'ok',tag:'طريق خاص بحراسة',price:'RM3.80M – 6.98M',size:'حسب البيت',psf:'—',year:'2008',age:'≈ 18 سنة',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['الحراسة: طريق خاص بحراسة ✓ ونادٍ','السعر يعتمد على مساحة الأرض ونوع البيت.'],
+ warn:['فوق ميزانيتك RM1–2M.'],
+ check:['الحيازة (Freehold؟) من السند.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا)، وأن الأرض ليست Malay Reserve.','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% من سعر البيت (RM2M = RM160,000)',links:[]},
+{n:'The Residence',k:'بيوت أرضية',g:'بيوت',dot:'ok',tag:'نطاق أسعار واسع جدًا',price:'RM2.20M – 38.0M',size:'حسب البيت',psf:'—',year:'2008',age:'≈ 18 سنة',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['الحراسة: مسوّر بحراسة ✓','السعر يعتمد على مساحة الأرض ونوع البيت.','النطاق يشمل بنغلوات ضخمة. الأرخص يبدأ من نحو RM2.2M.'],
+ warn:['الطرف الأعلى من الأسعار فوق ميزانيتك.'],
+ check:['الحيازة (Freehold؟) من السند.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا)، وأن الأرض ليست Malay Reserve.','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% من سعر البيت (RM2M = RM160,000)',links:[]},
+{n:'Villa Aseana',k:'بيوت أرضية',g:'بيوت',dot:'ok',tag:'فوق الميزانية',price:'RM3.20M – 6.94M',size:'حسب البيت',psf:'—',year:'2006 أو 2007',age:'≈ 19–20 سنة',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['الحراسة: مسوّر بحراسة ✓','السعر يعتمد على مساحة الأرض ونوع البيت.'],
+ warn:['فوق ميزانيتك RM1–2M.'],
+ check:['الحيازة (Freehold؟) من السند.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا)، وأن الأرض ليست Malay Reserve.','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% من سعر البيت (RM2M = RM160,000)',links:[]},
+{n:'Duta Tropika',k:'بيوت أرضية',g:'بيوت',dot:'ok',tag:'فوق الميزانية',price:'RM4.30M',size:'حسب البيت',psf:'—',year:'2007',age:'≈ 19 سنة',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['الحراسة: مسوّر بحراسة ✓','السعر يعتمد على مساحة الأرض ونوع البيت.'],
+ warn:['فوق ميزانيتك RM1–2M.'],
+ check:['الحيازة (Freehold؟) من السند.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا)، وأن الأرض ليست Malay Reserve.','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% من سعر البيت (RM2M = RM160,000)',links:[]},
+{n:'Kiara Hills',k:'بيوت أرضية',g:'بيوت',dot:'warn',tag:'فوق الميزانية',price:'RM5.00M – 10.89M',size:'حسب البيت',psf:'—',year:'2007',age:'≈ 19 سنة',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['الحراسة: غير مؤكد','السعر يعتمد على مساحة الأرض ونوع البيت.'],
+ warn:['الحراسة غير مؤكدة.','فوق ميزانيتك RM1–2M.'],
+ check:['الحيازة (Freehold؟) من السند.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا)، وأن الأرض ليست Malay Reserve.','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% من سعر البيت (RM2M = RM160,000)',links:[]},
+{n:'Flora Murni',k:'بيوت أرضية',g:'بيوت',dot:'ok',tag:'فوق الميزانية',price:'RM5.00M – 8.80M',size:'حسب البيت',psf:'—',year:'2006',age:'≈ 20 سنة',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['الحراسة: مسوّر بحراسة ✓','السعر يعتمد على مساحة الأرض ونوع البيت.'],
+ warn:['فوق ميزانيتك RM1–2M.'],
+ check:['الحيازة (Freehold؟) من السند.','أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا)، وأن الأرض ليست Malay Reserve.','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% من سعر البيت (RM2M = RM160,000)',links:[]},
+{n:'مستبعد في Mont Kiara',k:'للعلم',g:'مستبعد',dot:'warn',tag:'لا تشترِ',price:'—',size:'—',psf:'—',year:'—',age:'—',ten:'—',title:'—',cat:'—',
+ facts:['Kiara View: على أرض Malay Reserve، التملك للملايو فقط.','Villa Mont Kiara: الأسعار RM8.6–8.8M، خارج النطاق المطلوب.','Jendela Residences: Leasehold.','Ooak Suites @ Kiara 163: سند تجاري.','Kami: نوع السند غير واضح.'],
+ warn:[],check:['لم نتأكد بعد من: Kiara 9 Residency، Kiara Peak، Changkat View، Courtyard Villas، Scenaria، Bukit Prima Pelangi.'],cost:'—',links:[]}
+]},{id:'desa-parkcity',name:'Desa ParkCity — كوالالمبور',p:[
+{n:'South Brooks',k:'شقة (Condominium)',g:'شقق',dot:'top',tag:'على طرف الحي، أهدأ',price:'RM1.38M – 1.7M',size:'876 – 1,537 قدم² (المناسب 1,194+)',psf:'≈ RM1,250–1,420',year:'أكتوبر 2021',age:'≈ 5 سنوات',ten:'Freehold',title:'سكني',cat:'Gold ✓',
+ facts:['المطور Perdana ParkCity. 920 وحدة في برجين من 40 طابقًا على 7.16 فدان، 12 وحدة في الطابق.','يسمح بالحيوانات الأليفة. الصيانة RM0.25–0.30 للقدم².','مثال: 3 غرف 1,283 قدم² بـ RM1,600,000.'],
+ warn:['الوحدات الصغيرة (876 قدم²) غالبًا تحت حد RM1M.'],
+ check:['نسخة السند (سكني)، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM110,000 – 136,000',links:[{t:'إعلانات المشروع',u:'https://www.propertyguru.com.my/property-for-sale/at-south-brooks-10229'}]},
+{n:'Westside III',k:'شقة (Condominium)',g:'شقق',dot:'top',tag:'سند سكني مؤكد',price:'RM1.25M – 2.38M',size:'1,077 – 1,927 قدم² (المناسب 1,400+)',psf:'≈ RM1,070–1,180',year:'مايو 2019',age:'≈ 7 سنوات',ten:'Freehold',title:'سكني',cat:'Gold ✓',
+ facts:['برج واحد من 47 طابقًا، 469 وحدة على 4.27 فدان (نحو 110 وحدة للفدان).','مثال: 3 غرف 1,441 قدم² بـ RM1,650,000، و3+1 غرف 1,669 قدم² بنحو RM1.73M.','بعض الوحدات Non-Bumi.'],
+ warn:['وحدات 1,077 قدم² غالبًا تحت حد RM1M. اختر 1,400 قدم² فأكثر.'],
+ check:['نسخة السند (سكني)، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM100,000 – 190,000',links:[{t:'إعلانات المشروع',u:'https://www.propertyguru.com.my/condo-for-sale/at-westside-three-9737'}]},
+{n:'One Central Park',k:'شقة (Condominium)',g:'شقق',dot:'ok',tag:'حديقة خاصة 1.8 فدان',price:'RM1.4M – 2.8M',size:'1,034 – 3,153 قدم²',psf:'≈ RM1,190–1,490',year:'2016',age:'≈ 10 سنوات',ten:'Freehold',title:'غير مؤكد',cat:'Gold ✓',
+ facts:['برج واحد من 45 طابقًا، 359 وحدة على 4 فدادين، المطور Perdana ParkCity.','على بعد دقائق مشيًا من The Waterfront والبحيرة المركزية.','مثال: 2 غرف + مكتب 1,367 قدم² بنحو RM1.63M.'],
+ warn:['تأكد من نوع السند.'],
+ check:['نسخة السند (سكني)، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM112,000 – 224,000',links:[{t:'إعلانات المشروع',u:'https://www.propertyguru.com.my/property-for-sale/at-one-central-park-8075'}]},
+{n:'Park Place',k:'شقة (Condominium)',g:'شقق',dot:'ok',tag:'الأحدث الجاهز، غالٍ',price:'RM1.65M – 4.1M',size:'1,109 – 4,047 قدم²',psf:'≈ RM1,310–1,715',year:'2024',age:'≈ سنتان',ten:'Freehold',title:'غير مذكور',cat:'Gold ✓',
+ facts:['برج واحد من 54 طابقًا، 537 وحدة على 4.55 فدان، المطور Perdana ParkCity.','أمثلة أسعار: 3 غرف 1,399 – 1,755 قدم² نحو RM2.4M.'],
+ warn:['سعر القدم مرتفع مقارنة ببقية الحي.'],
+ check:['نسخة السند (سكني)، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM132,000 – 328,000',links:[{t:'إعلانات المشروع',u:'https://www.propertyguru.com.my/condo/park-place-17628'}]},
+{n:'Park Regent',k:'Service Residence',g:'شقق',dot:'warn',tag:'جنب البحيرة، السند غير مؤكد',price:'RM1.45M – 11M',size:'872 – 5,759 قدم²',psf:'≈ RM1,830+',year:'2023',age:'≈ 3 سنوات',ten:'Freehold',title:'غير مؤكد (Service Residence)',cat:'Gold ✓',
+ facts:['برجان على 5.61 فدان بجانب البحيرة المركزية، 505 وحدات، شراكة ParkCity وCapitaLand.','أمثلة أسعار: غرفة واحدة 872 قدم² نحو RM1.6M، وغرفتان 1,089 قدم² نحو RM2.05M.'],
+ warn:['Service Residence: تأكد أن السند سكني وليس تجاريًا.','أعلى سعر للقدم في الحي.'],
+ check:['نسخة السند (سكني)، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM116,000 فأكثر',links:[{t:'إعلانات المشروع',u:'https://www.iproperty.com.my/service-residence-for-sale/at-park-regent-desa-park-city-18168'}]},
+{n:'Westside One',k:'شقة (Condominium)',g:'شقق',dot:'ok',tag:'يحتاج تأكيد',price:'RM1.1M – 2.0M',size:'مثال 1,378 قدم²',psf:'—',year:'2013',age:'≈ 13 سنة',ten:'Freehold',title:'غير مؤكد',cat:'Gold ✓',
+ facts:['المطور Perdana ParkCity.'],
+ warn:['لم نراجع تفاصيله بعد.'],
+ check:['نسخة السند (سكني)، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','المساحات وعدد الوحدات.'],
+ cost:'الدمغة 8% ≈ RM88,000 – 160,000',links:[]},
+{n:'Westside II',k:'شقة (Condominium)',g:'شقق',dot:'ok',tag:'يحتاج تأكيد',price:'RM1.23M – 1.75M',size:'—',psf:'—',year:'2015',age:'≈ 11 سنة',ten:'غير مؤكد (غالبًا Freehold)',title:'غير مؤكد',cat:'Gold ✓',
+ facts:['المطور Perdana ParkCity.'],
+ warn:['لم نراجع تفاصيله بعد.'],
+ check:['الحيازة ونوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM98,000 – 140,000',links:[]},
+{n:'Nadia Parkfront',k:'شقة (Condominium)',g:'شقق',dot:'ok',tag:'الأقدم، سند سكني',price:'RM1.35M (الأكبر)',size:'635 – 2,669 قدم²',psf:'—',year:'مارس 2006',age:'≈ 20 سنة',ten:'Freehold',title:'سكني Strata',cat:'Gold ✓',
+ facts:['246 شقة في برجين، أول مشروع في Desa ParkCity.','جزء من مجمع Nadia مع 165 بيتًا مسوّرًا.'],
+ warn:['الوحدات الصغيرة تبدأ من RM780 ألفًا، أي تحت الحد. المناسب الوحدات الكبيرة فقط.'],
+ check:['نسخة السند (سكني)، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM108,000',links:[{t:'إعلانات المشروع',u:'https://www.iproperty.com.my/condo/nadia-parkfront-323'}]},
+{n:'Adora',k:'بيوت أرضية',g:'بيوت',dot:'ok',tag:'الأرخص بين البيوت',price:'RM2.40M',size:'—',psf:'—',year:'2007',age:'≈ 19 سنة',ten:'غالبًا Freehold',title:'غير مذكور',cat:'Gold ✓',
+ facts:['مجمع بيوت داخل Desa ParkCity.'],
+ warn:['لم نراجع تفاصيله بعد.'],
+ check:['الحيازة ونوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','الحراسة.'],
+ cost:'الدمغة 8% ≈ RM192,000',links:[]},
+{n:'Safa Terraces',k:'بيوت تراس',g:'بيوت',dot:'ok',tag:'من RM2.6M',price:'RM2.60M – 5.50M',size:'—',psf:'—',year:'2004',age:'≈ 22 سنة',ten:'غالبًا Freehold',title:'غير مذكور',cat:'Gold ✓',
+ facts:['مجمع بيوت داخل Desa ParkCity.'],
+ warn:['الأقدم بين البيوت. الطرف الأعلى من الأسعار فوق RM3.5M.'],
+ check:['الحيازة ونوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','الحراسة.'],
+ cost:'الدمغة 8% ≈ RM208,000 فأكثر',links:[]},
+{n:'SouthLake',k:'بيوت أرضية',g:'بيوت',dot:'ok',tag:'من RM2.8M',price:'RM2.80M – 4.20M',size:'—',psf:'—',year:'2006',age:'≈ 20 سنة',ten:'غالبًا Freehold',title:'غير مذكور',cat:'Gold ✓',
+ facts:['مجمع بيوت داخل Desa ParkCity.'],
+ warn:['الطرف الأعلى من الأسعار فوق RM3.5M.'],
+ check:['الحيازة ونوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','الحراسة.'],
+ cost:'الدمغة 8% ≈ RM224,000 فأكثر',links:[]},
+{n:'Adiva',k:'Parkhomes وCourtyard Terraces',g:'بيوت',dot:'ok',tag:'مجمع 11 فدان',price:'RM3.00M – 3.39M',size:'—',psf:'—',year:'2006',age:'≈ 20 سنة',ten:'Freehold',title:'غير مذكور',cat:'Gold ✓',
+ facts:['160 بيتًا: 78 Parkhome و66 Courtyard Terrace و16 شقة، على 11 فدان Freehold.'],
+ warn:[],
+ check:['نوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','الحراسة.'],
+ cost:'الدمغة 8% ≈ RM240,000 – 271,000',links:[]},
+{n:'Nadia Parkhomes',k:'بيوت تراس 2–3 طوابق',g:'بيوت',dot:'ok',tag:'مسوّر بحراسة',price:'RM2.80M – 3.53M',size:'مثال: أرض 2,432 قدم²',psf:'—',year:'يوليو 2005',age:'≈ 21 سنة',ten:'Freehold',title:'سكني Strata',cat:'Gold ✓',
+ facts:['165 بيتًا في مجمع مسوّر بحراسة، مع حديقة 6 فدادين.','جزء من مجمع Nadia مع برجي Nadia Parkfront.'],
+ warn:[],
+ check:['أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','موافقة DBKL على أي توسعة.'],
+ cost:'الدمغة 8% ≈ RM224,000 – 282,000',links:[{t:'إعلان للاسترشاد',u:'https://www.iproperty.com.my/property/desa-parkcity/nadia-parkfront/sale-501372932/'}]},
+{n:'مستبعد في Desa ParkCity',k:'للعلم',g:'مستبعد',dot:'warn',tag:'لا تشترِ',price:'—',size:'—',psf:'—',year:'—',age:'—',ten:'—',title:'—',cat:'—',
+ facts:['Noora: نوع السند غير محسوم، وكثافة عالية، والتسليم 2027.','بيوت فوق RM3.5M: The Breezeway، The Mansions، Casaman، Amelia، The Ridgewood، Zenia، LeVenue، Davinia.'],
+ warn:[],
+ check:[],
+ cost:'—',links:[]}
+]},{id:'bangsar',name:'Bangsar — كوالالمبور',p:[
+{n:'Suasana Bangsar',k:'شقة (Condominium)',g:'شقق',dot:'top',tag:'الوحيد Freehold المؤكد',price:'RM1.0M – 2.0M',size:'مثال 1,109 قدم²',psf:'—',year:'2011',age:'≈ 15 سنة',ten:'Freehold',title:'غير مذكور',cat:'Gold ✓',
+ facts:['المطور UM Land.','من المشاريع القليلة Freehold في Bangsar، فأغلب الكوندو الجديد هناك Leasehold.'],
+ warn:['لم نراجع الأسعار والمساحات بالتفصيل بعد.'],
+ check:['نوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','الأسعار الفعلية وعدد الوحدات.'],
+ cost:'الدمغة 8% ≈ RM80,000 – 160,000',links:[]},
+{n:'Pinnacle Bangsar',k:'شقة فاخرة',g:'شقق',dot:'warn',tag:'فوق الميزانية',price:'RM4.8M – 8.9M',size:'—',psf:'—',year:'2016',age:'≈ 10 سنوات',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['من أغلى مشاريع Bangsar.'],
+ warn:['فوق ميزانيتك بكثير.'],
+ check:['الحيازة ونوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM384,000 فأكثر',links:[]},
+{n:'One Menerung',k:'شقة فاخرة',g:'شقق',dot:'warn',tag:'فوق الميزانية',price:'RM4.4M – 15.0M',size:'—',psf:'—',year:'2009',age:'≈ 17 سنة',ten:'غير مؤكد',title:'غير مذكور',cat:'Gold ✓',
+ facts:['مشروع فاخر قديم في Bangsar.'],
+ warn:['فوق ميزانيتك بكثير.'],
+ check:['الحيازة ونوع السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM352,000 فأكثر',links:[]},
+{n:'مستبعد في Bangsar',k:'للعلم',g:'مستبعد',dot:'warn',tag:'لا تشترِ',price:'—',size:'—',psf:'—',year:'—',age:'—',ten:'—',title:'—',cat:'—',
+ facts:['Parkside Residences: Service Residence، Leasehold حتى 2116، تسليم 2030.','Khaya Residences: Service Residence، Leasehold حتى 2117، تسليم 2029.','Bangsar Hill Park: سند سكني لكن Leasehold حتى 2119.','Residensi 38: سند تجاري وLeasehold ينتهي 2085.','Zehn Bukit Pantai وGaya Bangsar: Leasehold.','One Eleven Menerung: Serviced Residence.','البيوت: مستبعدة بطلبك.'],
+ warn:[],
+ check:['لم نتأكد بعد من: Nadi Bangsar، The Lantern، Cascadium، Bangsar Heights، Alfa Bangsar، Bangsar Puteri، Tivoli Villas، Desa Bangsar Ria، Menara Bangsar، Sri Penaga، Nusa Rhu، Ken Bangsar، Sri Bukit Persekutuan، Bangsar Peak، Palmyra.'],
+ cost:'—',links:[]}
+]},{id:'ttdi',name:'TTDI — كوالالمبور',p:[
+{n:'TTDI Ascencia',k:'شقة (Service Residence بسند سكني)',g:'شقق',dot:'top',tag:'ممشى مسقوف لمحطة MRT',price:'RM1.1M – 1.8M',size:'530 – 1,393 قدم² (المناسب الكبيرة)',psf:'≈ RM720–1,390',year:'أكتوبر 2016',age:'≈ 10 سنوات',ten:'Freehold',title:'سكني (السند الفرعي صادر)',cat:'Gold ✓ (الوحدات الكبيرة)',
+ facts:['برج واحد من 34 طابقًا، 154 وحدة فقط على 0.87 فدان، 6 وحدات في الطابق. المطور Naza TTDI.','المشروع الوحيد في TTDI بممشى مسقوف إلى محطة MRT TTDI.','الصيانة نحو RM0.62–0.73 للقدم² شاملة صندوق الاحتياطي.'],
+ warn:['الوحدات الصغيرة (530–840 قدم²) تحت حد RM1M. المناسب وحدات 3 غرف (نحو 1,200–1,393 قدم²).'],
+ check:['نسخة السند، وأن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM88,000 – 144,000',links:[{t:'إعلانات المشروع',u:'https://www.iproperty.com.my/property-for-sale/at-ttdi-ascencia-6821'}]},
+{n:'Kiara Park',k:'شقة (Condominium) منخفضة الارتفاع',g:'شقق',dot:'warn',tag:'الأقدم، أغلبه تحت الحد',price:'RM1.0M – 1.4M (الكبيرة)',size:'1,333 – 2,800 قدم²',psf:'≈ RM590–890 (متوسط الصفقات RM655)',year:'1993',age:'≈ 33 سنة',ten:'Freehold',title:'سكني Strata',cat:'Gold ✓ (الوحدات الكبيرة)',
+ facts:['مبانٍ من 3 إلى 17 طابقًا وسط مساحات خضراء، بمرافق كاملة ونادٍ.','على مسافة مشي من مطاعم ومحلات TTDI.'],
+ warn:['وحدات 1,400 قدم² بمتوسط الصفقات تساوي نحو RM920 ألفًا، أي تحت الحد. المناسب فقط الوحدات الكبيرة (2,700–2,800 قدم²).','عمر المبنى 33 سنة: افحص حالة الصيانة.'],
+ check:['أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).'],
+ cost:'الدمغة 8% ≈ RM80,000 – 112,000',links:[{t:'إعلانات المشروع',u:'https://www.propertyguru.com.my/condo-for-sale/at-kiara-park-629'}]},
+{n:'بيوت TTDI – Terrace',k:'بيوت تراس',g:'بيوت',dot:'top',tag:'الوسط نحو RM1.75M',price:'RM1.2M – 3.6M',size:'حسب البيت',psf:'—',year:'من 1989',age:'حتى نحو 37 سنة',ten:'Freehold',title:'غير مذكور',cat:'Gold ✓',
+ facts:['TTDI حي سكني ناضج، والبيوت تحت اسم الحي وليست مشاريع.','قرب محطة MRT TTDI وحديقة TTDI والمحلات.'],
+ warn:['الحي ليس مجمعًا مسوّرًا. قيل إن Jalan Datuk Sulaiman الشارع الوحيد بحراسة، فتأكد على الطبيعة.','أغلب البيوت قديمة وموسعة: تأكد من موافقة DBKL على التوسعات.'],
+ check:['أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','أن الأرض ليست Malay Reserve.'],
+ cost:'الدمغة 8% ≈ RM96,000 – 288,000',links:[{t:'مثال إعلان للاسترشاد',u:'https://www.propertyguru.com.my/property-listing/taman-tun-dr-ismail-for-sale-by-g-s-cheah-properties-501920981'}]},
+{n:'بيوت TTDI – Semi-D',k:'بيوت شبه منفصلة',g:'بيوت',dot:'ok',tag:'الوسط نحو RM3.5M',price:'RM2.8M – 5.5M',size:'حسب البيت',psf:'—',year:'من 1989',age:'حتى نحو 37 سنة',ten:'Freehold',title:'غير مذكور',cat:'Gold ✓',
+ facts:['بيوت شبه منفصلة بأراضٍ أكبر في نفس الحي.'],
+ warn:['الطرف الأعلى من الأسعار فوق RM3.5M.','الحي ليس مجمعًا مسوّرًا.'],
+ check:['أن الوحدة Non-Bumi (غير مخصصة للبوميبوترا).','موافقة DBKL على التوسعات.'],
+ cost:'الدمغة 8% ≈ RM224,000 فأكثر',links:[]},
+{n:'مستبعد في TTDI',k:'للعلم',g:'مستبعد',dot:'warn',tag:'لا تشترِ',price:'—',size:'—',psf:'—',year:'—',age:'—',ten:'—',title:'—',cat:'—',
+ facts:['Jendela Residences: Leasehold وسند تجاري.','The Greens: Freehold لكن السند تجاري.','Sinaran TTDI: Freehold لكن مسجل Commercial Strata.','بنغلوات TTDI: من RM4M، فوق سقف RM3.5M للبيوت.'],
+ warn:[],
+ check:['لم نتأكد بعد من: The Plaza، Villa Flora، Glomac Damansara، The Residence، Desa Kiara، Pinggiran Kiara، Trellises.'],
+ cost:'—',links:[]}
+]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sel=$('#city'),list=$('#list'),det=$('#det');
+let cur=null,pi=0;
+function store(k,v){try{v===undefined?null:localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}}
+
+sel.innerHTML=C.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+
+function showCity(id){
+  cur=C.find(c=>c.id===id)||C[0];sel.value=cur.id;store('mm2h-city',cur.id);
+  const groups=[...new Set(cur.p.map(x=>x.g))];
+  list.innerHTML=groups.map(g=>`<h2>${esc(g)}</h2><ul>`+cur.p.map((x,i)=>x.g!==g?'':`<li><button data-i="${i}"><span class="nm">${esc(x.n)}<span class="dot d-${x.dot}"></span></span><span class="pr">${esc(x.price)}</span><span class="tg">${esc(x.tag)} · ${esc(x.age)}</span></button></li>`).join('')+'</ul>').join('');
+  showP(0);
+}
+function li(a){return a.length?'<ul>'+a.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':''}
+function showP(i,sc){
+  pi=i;const x=cur.p[i];
+  list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.i==i));
+  det.innerHTML=`<h2>${esc(x.n)}</h2><p class="kind">${esc(x.k)} · ${esc(cur.name)}</p>
+  <div class="big">
+   <div><b>السعر</b><span class="t">${esc(x.price)}</span></div>
+   <div><b>عمر المبنى</b><span class="t">${esc(x.age)}</span><br><span style="font-size:13px;color:var(--mut)">الإتمام: ${esc(x.year)}</span></div>
+   <div><b>المساحة</b><span class="t">${esc(x.size)}</span></div>
+   <div><b>سعر القدم</b><span class="t">${esc(x.psf)}</span></div>
+   <div><b>الحيازة</b><span class="t">${esc(x.ten)}</span></div>
+   <div><b>نوع السند</b><span class="t">${esc(x.title)}</span></div>
+   <div><b>مطابقة Gold</b><span class="t">${esc(x.cat)}</span></div>
+   <div><b>التكلفة الإضافية</b><span class="t">${esc(x.cost)}</span></div>
+  </div>
+  <h3>المعلومات</h3>${li(x.facts)}
+  ${x.warn.length?`<div class="box w"><strong>انتبه</strong>${li(x.warn)}</div>`:''}
+  ${x.check.length?`<div class="box g"><strong>قبل الدفع</strong>${li(x.check)}</div>`:''}
+  ${x.links.length?`<h3>صور للاسترشاد</h3><div class="links">${x.links.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join('')}</div>`:''}
+  <p class="note">الأسعار تقريبية للاسترشاد. الروابط إعلانات وصور لأخذ فكرة عن المشروع.</p>`;
+  termify(det);
+  if(sc&&matchMedia('(max-width:820px)').matches)det.scrollIntoView({block:'start'});
+}
+sel.addEventListener('change',()=>showCity(sel.value));
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showP(+b.dataset.i,1)});
+
+const ov=$('#pg-finance');
+const fmt=n=>'RM'+Math.round(n).toLocaleString('en-US');
+function calc(){const p=Math.max(0,+$('#cp').value||0),l=+$('#cl').value,L=p*l,D=p-L,S=p*0.08,M=L*0.005;
+ $('#rL').textContent=fmt(L);$('#rD').textContent=fmt(D);$('#rS').textContent=fmt(S);$('#rM').textContent=fmt(M);$('#rT').textContent=fmt(D+S+M);
+ $('#rC').textContent=p>=1000000?'Gold ✓':'تحت حد Gold (RM1M)';}
+$('#cp').addEventListener('input',calc);$('#cl').addEventListener('change',calc);
+ov.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{
+ ov.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+ ov.querySelectorAll('section[data-p]').forEach(sec=>sec.hidden=sec.dataset.p!==b.dataset.t);
+}));
+
+const G={
+ 'Freehold':'ملكية دائمة للعقار والأرض بلا مدة محددة. تورَّث وتُباع بحرية، وهي الأفضل لإعادة البيع.',
+ 'Leasehold':'حق انتفاع لمدة محددة، غالبًا 99 سنة. بعدها يعود العقار للولاية إلا إذا جُدِّدت المدة بمقابل، وقيمته تقل كلما نقصت المدة.',
+ 'Strata':'سند ملكية لوحدة داخل مبنى أو مجمع مشترك، مثل شقة أو بيت داخل مجمع. يملك صاحبه وحدته وحصة في الأجزاء المشتركة، ويدفع رسوم صيانة.',
+ 'Individual':'سند فردي: سند ملكية مستقل لقطعة أرض أو بيت كامل، أو للمشروع على أرض واحدة.',
+ 'سند فردي':'سند ملكية مستقل لقطعة أرض أو بيت كامل، وليس حصة في مبنى مشترك.',
+ 'سند تجاري':'الأرض مصنفة للاستخدام التجاري. السكن فيها مسموح، لكن الفواتير والضرائب قد تكون بأسعار تجارية، وقبوله في MM2H يحتاج تأكيدًا.',
+ 'Non-Bumi':'وحدة متاحة لغير البوميبوترا، أي يحق للأجنبي شراؤها.',
+ 'Bumi':'Bumiputera: المواطنون الملايو والسكان الأصليون. الوحدات المخصصة لهم (Bumi lot) لا يشتريها الأجنبي.',
+ 'Malay Reserve':'أراضٍ محجوزة للملايو بالقانون، ولا يجوز تمليكها لغيرهم، بمن فيهم الأجانب.',
+ 'Service Residence':'شقق سكنية بخدمات وإدارة، وكثير منها مبني على أرض تجارية. يجب التأكد من نوع السند.',
+ 'Serviced Residence':'شقق سكنية بخدمات وإدارة، وكثير منها مبني على أرض تجارية. يجب التأكد من نوع السند.',
+ 'Serviced Apartment':'شقق سكنية بخدمات وإدارة، وكثير منها مبني على أرض تجارية. يجب التأكد من نوع السند.',
+ 'Condominium':'مجمع شقق سكني مسوّر بمرافق مشتركة مثل المسبح والجيم والحراسة، وغالبًا على أرض سكنية.',
+ 'SPA':'Sale and Purchase Agreement: عقد البيع والشراء الرسمي. السعر المكتوب فيه هو المعتمد في الأهلية والموافقة والدمغة.',
+ 'MOTAC':'وزارة السياحة والفنون والثقافة الماليزية، الجهة المسؤولة عن برنامج ماليزيا بيتي الثاني.',
+ 'DBKL':'بلدية كوالالمبور. تصدر تراخيص البناء وتوافق على التوسعات والتعديلات.',
+ 'Land search':'بحث رسمي في سجل الأراضي يجريه المحامي، للتأكد من المالك ونوع السند وعدم وجود رهن.',
+ 'MM2H':'برنامج ماليزيا بيتي الثاني: إقامة طويلة للأجانب مقابل وديعة وشراء عقار.',
+ 'Dual Key':'وحدة مقسومة لجزأين بمدخلين منفصلين، فيمكن السكن في جزء وتأجير الآخر.',
+ 'على الخارطة':'شراء الوحدة قبل اكتمال بنائها، والدفع على مراحل حتى التسليم.',
+ 'قدم²':'وحدة المساحة المستخدمة في ماليزيا. المتر المربع ≈ 10.76 قدم².',
+ 'الدمغة':'ضريبة نقل الملكية (Stamp duty). على الأجنبي 8% من سعر العقار منذ يناير 2026.',
+ 'مسوّر بحراسة':'Gated & Guarded: مجمع له بوابة وحراسة على مدار الساعة.',
+ 'Superlink':'بيت تراس أعرض من المعتاد، غالبًا 22 قدمًا أو أكثر.',
+ 'Subsale':'شراء من مالك سابق، وليس من المطور مباشرة.',
+ 'Sinking Fund':'صندوق احتياطي يدفعه الملاك شهريًا، عادة 10% من رسوم الصيانة، للإصلاحات الكبيرة في المبنى.'
+};
+const keys=Object.keys(G).sort((a,b)=>b.length-a.length);
+const rx=new RegExp(keys.map(k=>/^[A-Za-z]/.test(k)?'(?<![A-Za-z-])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])':k).join('|'),'g');
+const SKIP=new Set(['SUMMARY','BUTTON','A','SELECT','OPTION','INPUT','LABEL','H1','H2','H4','SCRIPT','STYLE']);
+function termify(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{for(let e=n.parentElement;e&&e!==root.parentElement;e=e.parentElement){if(SKIP.has(e.tagName)||e.classList.contains('term'))return NodeFilter.FILTER_REJECT}rx.lastIndex=0;return rx.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ const seen=new Set();
+ list.forEach(n=>{const t=n.nodeValue,f=document.createDocumentFragment();let last=0;rx.lastIndex=0;let m;
+  while((m=rx.exec(t))){if(seen.has(m[0]))continue;seen.add(m[0]);f.append(t.slice(last,m.index));const b=document.createElement('button');b.type='button';b.className='term';b.textContent=m[0];b.dataset.k=m[0];f.append(b);last=m.index+m[0].length}
+  f.append(t.slice(last));n.replaceWith(f)});
+}
+const tip=$('#tip');let tipFrom=null;
+document.addEventListener('click',e=>{const b=e.target.closest('.term');if(!b)return;tipFrom=b;$('#tipT').textContent=b.dataset.k;$('#tipD').textContent=G[b.dataset.k]||'';tip.classList.add('on');$('#tipX').focus()});
+function closeTip(){tip.classList.remove('on');if(tipFrom)tipFrom.focus()}
+$('#tipX').addEventListener('click',closeTip);
+tip.addEventListener('click',e=>{if(e.target===tip)closeTip()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tip.classList.contains('on'))closeTip()});
+termify(document.querySelector('.rules'));
+ov.querySelectorAll('section[data-p]').forEach(termify);
+{const by=new Map();for(const k of Object.keys(G)){const d=G[k];by.set(d,(by.get(d)||[]).concat(k))}
+ $('#gloss').innerHTML=[...by].map(([d,ks])=>`<div><dt>${esc(ks.join(' / '))}</dt><dd>${esc(d)}</dd></div>`).join('');}
+termify($('#faq'));
+
+showCity(store('mm2h-city')||C[0].id);
+const PAGES=['finance','glossary','faq'];
+function route(){const h=location.hash.slice(1),pg=PAGES.includes(h)?h:null;$('#home').hidden=!!pg;PAGES.forEach(x=>$('#pg-'+x).hidden=x!==pg);if(pg)window.scrollTo(0,0)}
+addEventListener('hashchange',route);calc();route();
+
+}
+</script>
+</body>
+</html>
