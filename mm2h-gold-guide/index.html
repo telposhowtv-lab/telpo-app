@@ -195,7 +195,7 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 48px;display:grid;grid-templa
     <div><b>ضريبة الدمغة 8%</b><span id="rS"></span></div>
     <div><b>دمغة عقد القرض 0.5%</b><span id="rM"></span></div>
     <div><b>المطلوب نقدًا (تقريبًا)</b><span id="rT"></span></div>
-    <div><b>مطابقة Gold</b><span id="rC" style="font-size:16px"></span></div>
+    <div><b>مطابقة</b><span id="rC" style="font-size:16px"></span></div>
    </div>
    <p class="fine">المطلوب نقدًا = الدفعة الأولى + الدمغة + دمغة القرض، من غير رسوم المحامي والتقييم والبنك. الدمغة تُحسب على الأعلى بين سعر العقد والقيمة السوقية.</p>
   </section>
@@ -612,6 +612,17 @@ function showTab(sc){
   list.innerHTML=`<div class="ltabs" role="tablist" aria-label="نوع العقار">`+groups.map(g=>`<button type="button" role="tab" data-g="${esc(g)}" aria-selected="${g===tab}">${esc(g)}<span class="c">${cur.p.filter(x=>x.g===g).length}</span></button>`).join('')+'</div><ul>'+cur.p.map((x,i)=>x.g!==tab?'':`<li><button data-i="${i}"><span class="nm">${esc(x.n)}<span class="dot d-${x.dot}"></span></span><span class="pr">${esc(x.price)}</span><span class="tg">${esc(x.tag)} · ${esc(x.age)}</span></button></li>`).join('')+'</ul>';
   showP(cur.p.findIndex(x=>x.g===tab),sc);
 }
+function range(s){
+  const v=[];String(s).split('(')[0].replace(/(\d[\d,]*(?:\.\d+)?)\s*(M)?/g,(m,n,M)=>{let x=parseFloat(n.replace(/,/g,''));if(M||x<100)x*=1e6;v.push(x)});
+  return v.length?[Math.min(...v),Math.max(...v)]:null;
+}
+function tiers(x){
+  const r=range(x.price);if(!r)return esc(x.cat);
+  const[a,b]=r;if(b<1e6)return 'لا يطابق (تحت RM1M)';
+  const out=[a>=1e6?'Silver ✓ · Gold ✓':'Silver ✓ · Gold ✓ <small>(الوحدات من RM1M)</small>'];
+  if(a>=2e6)out.push('Platinum ✓');else if(b>=2e6)out.push('Platinum ✓ <small>(الوحدات من RM2M)</small>');
+  return out.join('<br>');
+}
 function li(a){return a.length?'<ul>'+a.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':''}
 function showP(i,sc){
   pi=i;const x=cur.p[i];
@@ -624,7 +635,7 @@ function showP(i,sc){
    <div><b>سعر القدم</b><span class="t">${esc(x.psf)}</span></div>
    <div><b>الحيازة</b><span class="t">${esc(x.ten)}</span></div>
    <div><b>نوع السند</b><span class="t">${esc(x.title)}</span></div>
-   <div><b>مطابقة Gold</b><span class="t">${esc(x.cat)}</span></div>
+   <div><b>مطابقة</b><span class="t">${tiers(x)}</span></div>
    <div><b>التكلفة الإضافية</b><span class="t">${esc(x.cost)}</span></div>
   </div>
   <h3>المعلومات</h3>${li(x.facts)}
@@ -642,7 +653,7 @@ const ov=$('#pg-finance');
 const fmt=n=>'RM'+Math.round(n).toLocaleString('en-US');
 function calc(){const p=Math.max(0,+$('#cp').value||0),l=+$('#cl').value,L=p*l,D=p-L,S=p*0.08,M=L*0.005;
  $('#rL').textContent=fmt(L);$('#rD').textContent=fmt(D);$('#rS').textContent=fmt(S);$('#rM').textContent=fmt(M);$('#rT').textContent=fmt(D+S+M);
- $('#rC').textContent=p>=1000000?'Gold ✓':'تحت حد Gold (RM1M)';}
+ $('#rC').textContent=p>=2000000?'Silver ✓ · Gold ✓ · Platinum ✓':p>=1000000?'Silver ✓ · Gold ✓':'لا يطابق (تحت RM1M)';}
 $('#cp').addEventListener('input',calc);$('#cl').addEventListener('change',calc);
 ov.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{
  ov.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
