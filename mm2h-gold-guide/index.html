@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>قائمة عقارات MM2H</title>
+<title>قائمة عقارات MM2H من تلبوشو</title>
 <meta name="claude:search" content="دليل عقارات لبرنامج ماليزيا بيتي الثاني MM2H. يختار القارئ المدينة من قائمة منسدلة فتظهر مشاريعها في عمود على اليمين، وبالضغط على مشروع تظهر تفاصيله على اليسار: السعر وعمر المبنى والحيازة ونوع السند والفئة والملاحظات وروابط الصور. تصميم بتدرج أخضر فاتح وأزرق، بطاقات وأزرار مستديرة بظل خفيف، فيها زر دليل الشراء والتمويل للأجنبي مع حاسبة للدفعة الأولى والدمغة، ومصطلحات تفتح شرحًا عند الضغط عليها، وصفحات منفصلة للتمويل والمصطلحات والأسئلة الشائعة. يشبه كتالوج عقارات أو قائمة مختصرة للمشتري.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Archivo:wght@700;800&display=swap" rel="stylesheet">
@@ -25,6 +25,7 @@ button,select{font:inherit;color:inherit}
 header{padding:24px 16px 16px;max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between}
 h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.15;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{margin:6px 0 0;color:var(--mut);font-size:15px}
+.city .upd{margin:6px 4px 0;font-size:13px;color:var(--mut)}
 .city label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 .city select{min-height:48px;min-width:250px;padding:8px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:17px;font-weight:600;box-shadow:var(--sh);cursor:pointer}
 .city select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -61,13 +62,14 @@ h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.15;font-weight:700;back
 <div id="home">
 <header>
   <div>
-    <h1>قائمة عقارات MM2H</h1>
-    <p class="sub">دليل إرشادي للمشاريع السكنية المناسبة لفئة Gold، مرتبة حسب المنطقة. آخر تحديث: 14 ديسمبر 2026.</p>
+    <h1>قائمة عقارات MM2H من تلبوشو</h1>
+    <p class="sub">دليل إرشادي للمشاريع السكنية المناسبة بمنطقة كوالالمبور</p>
   </div>
   <div class="hctl">
     <div class="city">
       <label for="city">المدينة</label>
       <select id="city"></select>
+      <p class="upd">آخر تحديث: 14 ديسمبر 2026.</p>
     </div>
   </div>
 </header>
