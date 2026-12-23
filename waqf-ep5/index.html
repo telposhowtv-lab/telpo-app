@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ستايلات مقدمة الحلقة الخامسة</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#262b36;--soft:#667080}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;font-weight:600;text-wrap:balance}
+p{margin:0}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.in{max-width:1080px;margin-inline:auto;padding-inline:max(5vw,20px)}
+
+header{text-align:center;padding-block:clamp(40px,6vw,76px) clamp(18px,2.4vw,28px)}
+h1{font-size:clamp(32px,4.8vw,50px);line-height:1.25}
+header p{color:var(--soft);text-wrap:balance;margin-top:8px}
+nav{position:sticky;top:12px;z-index:2;width:fit-content;max-width:calc(100% - 24px);margin-inline:auto;display:flex;padding:5px;border-radius:99px;background:#fff;box-shadow:0 14px 50px rgb(60 72 110/.13)}
+nav a{display:grid;place-items:center;min-height:44px;padding-inline:clamp(9px,2vw,22px);border-radius:99px;color:var(--ink);text-decoration:none;font-size:clamp(13px,1.8vw,16px);font-weight:500;white-space:nowrap;transition:background .25s}
+nav a:hover,nav a.on{background:var(--tint)}
+
+#style-1,.t1{--tint:#e9edfb;--glow:86 106 176}
+#style-2,.t2{--tint:#fdebe6;--glow:196 120 98}
+#style-3,.t3{--tint:#e3f3f1;--glow:80 146 142}
+#style-4,.t4{--tint:#f0f2de;--glow:140 146 88}
+section{padding-block:clamp(56px,8vw,112px)}
+.head{text-align:center;margin-bottom:clamp(30px,4.4vw,56px)}
+h2{font-size:clamp(28px,3.8vw,42px);line-height:1.35}
+.head p{color:var(--soft);max-width:56ch;margin:8px auto 0;text-wrap:balance}
+article+article{margin-top:clamp(64px,9vw,120px)}
+.pic{display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:clamp(14px,2vw,26px);background:var(--tint);cursor:zoom-in;overflow:hidden;box-shadow:0 44px 130px -8px rgb(var(--glow)/.34),0 10px 36px rgb(var(--glow)/.1);transition:transform .45s}
+.pic:hover{transform:translateY(-4px)}
+.txt{text-align:center;margin-top:clamp(28px,4vw,46px)}
+h3{font-size:16px;color:var(--soft);margin-bottom:4px}
+blockquote{margin:0 auto;max-width:34em;font-size:clamp(20px,2.2vw,26px);line-height:1.75;font-weight:500;text-wrap:balance}
+:focus-visible{outline:3px solid #8b9be0;outline-offset:3px}
+
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:var(--ink)}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{object-fit:contain}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px max(3vw,16px) 18px}
+.bar p{flex:1 1 280px;line-height:1.6}
+.bar b{display:block;color:var(--soft);font-weight:500;font-size:15px}
+.bar button{min-height:44px;padding:0 22px;border:0;border-radius:99px;background:#eef1f8;color:var(--ink);font:500 16px "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+@media(max-width:600px){.in{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pic,nav a{transition:none}.pic:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="in">
+  <h1>كيف عاش الفقير بكرامة؟</h1>
+  <p>مشاهد التمثيل في مقدمة الحلقة الخامسة، بأربعة ستايلات.</p>
+</header>
+<nav aria-label="الستايلات"><a class="t1" href="#style-1">ثلاثي الأبعاد</a><a class="t2" href="#style-2">البوستر</a><a class="t3" href="#style-3">الفرشاة</a><a class="t4" href="#style-4">الورق المطوي</a></nav>
+<main id="main"></main>
+<dialog id="view" aria-label="عرض الكادر">
+  <img id="big" alt="">
+  <div class="bar"><p><b id="cap"></b><span id="line"></span></p>
+  <button id="prev">السابق</button><button id="next">التالي</button><button id="close">إغلاق</button></div>
+</dialog>
+<script>
+{
+const scenes={
+ parchment:['ورقة رمضان','من أكتر من ميتين وأربعين سنة، وتحديدًا أول يوم رمضان سنة ١١٩٩ هجرية،','ورقة قديمة مكتوب عليها رمضان ١١٩٩ هـ على حائط جنب محل قماش'],
+ square:['ميدان الأزهر','كان الناس رايحين يصلّوا الجمعة في الجامع الأزهر.','رجل بعمّة وجبّة نيلي باصص ناحية الجامع الأزهر والناس ماشية قدامه'],
+ gate:['الباب المقفول','وصلوا للميدان واتجهوا ناحية الجامع، لكنهم فوجئوا إن الأبواب مقفولة.','الناس واقفة قدام أبواب الأزهر المقفولة والكاميرا من فوق']};
+const styles=[
+ ['3d','ثلاثي الأبعاد','شخصيات كرتونية مجسّمة بملامح مبالغ فيها، وخامات قماش وحجر واضحة، وإضاءة شمس سينمائية.',['parchment','square','gate']],
+ ['poster','ستايل البوستر','مساحات لون بزوايا حادة وضربات فرشاة ناشفة بالمايل، بروح البوستر المطبوع، في نور شمس الضهر.',['parchment','square','gate']],
+ ['paint','رسم بالفرشاة','ملامح ونسب أقرب للواقع، بضربات فرشاة ظاهرة وسُمك لون على كل سطح، كأن كل كادر لوحة زيتية.',['parchment','square','gate']],
+  ['paper','الورق المطوي','عالم متبني من ورق سميك مطفي بطيّات قليلة وواسعة، وزوايا حادة، وضل واضح تحت سما زرقا غامقة.',['parchment','square','gate']]];
+const all=[];
+document.getElementById('main').innerHTML=styles.map(([k,name,about,list],i)=>`<section id="style-${i+1}"><div class="in"><div class="head"><h2>${name}</h2><p>${about}</p></div>${list.map(s=>{const [t,line,alt]=scenes[s];const n=all.push({src:`img/${k}-${s}.jpg`,cap:`${name}، ${t}`,line,alt})-1;return `<article><button class="pic" data-n="${n}" aria-label="كبّر كادر ${t}"><img src="img/${k}-${s}.jpg" alt="${alt}"></button><div class="txt"><h3>${t}</h3><blockquote>${line}</blockquote></div></article>`}).join('')}</div></section>`).join('');
+const $=id=>document.getElementById(id),dlg=$('view');let cur=0;
+const show=n=>{cur=(n+all.length)%all.length;const f=all[cur];$('big').src=f.src;$('big').alt=f.alt;$('cap').textContent=f.cap;$('line').textContent=f.line};
+$('main').addEventListener('click',e=>{const b=e.target.closest('.pic');if(b){show(+b.dataset.n);dlg.showModal()}});
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);$('close').onclick=()=>dlg.close();
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur+1);if(e.key==='ArrowRight')show(cur-1)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -54% 0px'});
+document.querySelectorAll('section').forEach(x=>io.observe(x));
+if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView()}
+}
+</script>
+</body>
+</html>
