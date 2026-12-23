@@ -27,6 +27,7 @@ nav a:hover,nav a.on{background:var(--tint)}
 #style-2,.t2{--tint:#fdebe6;--glow:196 120 98}
 #style-3,.t3{--tint:#e3f3f1;--glow:80 146 142}
 #style-4,.t4{--tint:#f0f2de;--glow:140 146 88}
+#style-5,.t5{--tint:#faf0dc;--glow:184 146 84}
 section{padding-block:clamp(56px,8vw,112px)}
 .head{text-align:center;margin-bottom:clamp(30px,4.4vw,56px)}
 h2{font-size:clamp(28px,3.8vw,42px);line-height:1.35}
@@ -53,9 +54,9 @@ dialog img{object-fit:contain}
 <body>
 <header class="in">
   <h1>كيف عاش الفقير بكرامة؟</h1>
-  <p>مشاهد التمثيل في مقدمة الحلقة الخامسة، بأربعة ستايلات.</p>
+  <p>مشاهد التمثيل في مقدمة الحلقة الخامسة، بخمسة ستايلات.</p>
 </header>
-<nav aria-label="الستايلات"><a class="t1" href="#style-1">ثلاثي الأبعاد</a><a class="t2" href="#style-2">البوستر</a><a class="t3" href="#style-3">الفرشاة</a><a class="t4" href="#style-4">الورق المطوي</a></nav>
+<nav aria-label="الستايلات"><a class="t1" href="#style-1">ثلاثي الأبعاد</a><a class="t2" href="#style-2">البوستر</a><a class="t3" href="#style-3">الفرشاة</a><a class="t4" href="#style-4">الورق المطوي</a><a class="t5" href="#style-5">الديجيتال</a></nav>
 <main id="main"></main>
 <dialog id="view" aria-label="عرض الكادر">
   <img id="big" alt="">
@@ -72,7 +73,8 @@ const styles=[
  ['3d','ثلاثي الأبعاد','شخصيات كرتونية مجسّمة بملامح مبالغ فيها، وخامات قماش وحجر واضحة، وإضاءة شمس سينمائية.',['parchment','square','gate']],
  ['poster','ستايل البوستر','مساحات لون بزوايا حادة وضربات فرشاة ناشفة بالمايل، بروح البوستر المطبوع، في نور شمس الضهر.',['parchment','square','gate']],
  ['paint','رسم بالفرشاة','ملامح ونسب أقرب للواقع، بضربات فرشاة ظاهرة وسُمك لون على كل سطح، كأن كل كادر لوحة زيتية.',['parchment','square','gate']],
-  ['paper','الورق المطوي','عالم متبني من ورق سميك مطفي بطيّات قليلة وواسعة، وزوايا حادة، وضل واضح تحت سما زرقا غامقة.',['parchment','square','gate']]];
+  ['paper','الورق المطوي','عالم متبني من ورق سميك مطفي بطيّات قليلة وواسعة، وزوايا حادة، وضل واضح تحت سما زرقا غامقة.',['parchment','square','gate']],
+  ['concept','الرسم الديجيتال','ملامح شبه واقعية مرسومة بنعومة، وطيّات قماش بسيطة وخامات مطفية، وألوان هادية في نور الضهر.',['parchment','square','gate']]];
 const all=[];
 document.getElementById('main').innerHTML=styles.map(([k,name,about,list],i)=>`<section id="style-${i+1}"><div class="in"><div class="head"><h2>${name}</h2><p>${about}</p></div>${list.map(s=>{const [t,line,alt]=scenes[s];const n=all.push({src:`img/${k}-${s}.jpg`,cap:`${name}، ${t}`,line,alt})-1;return `<article><button class="pic" data-n="${n}" aria-label="كبّر كادر ${t}"><img src="img/${k}-${s}.jpg" alt="${alt}"></button><div class="txt"><h3>${t}</h3><blockquote>${line}</blockquote></div></article>`}).join('')}</div></section>`).join('');
 const $=id=>document.getElementById(id),dlg=$('view');let cur=0;
